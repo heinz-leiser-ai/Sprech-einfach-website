@@ -22,6 +22,8 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
     <script src="assets/app.js" defer></script>
+    <!-- Umami Analytics: cookielos, self-hosted auf stats.leiser.ai -->
+    <script defer src="https://stats.leiser.ai/script.js" data-website-id="f171735d-ad42-4665-827e-439ab6f2b301"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -49,7 +51,14 @@
           <a href="#hinweise">Hinweise</a>
         </nav>
 
-        <a class="btn primary small header-cta" href="#download">Download</a>
+        <a
+          class="btn primary small header-cta"
+          href="#download"
+          data-umami-event="cta"
+          data-umami-event-target="download"
+          data-umami-event-location="header"
+          >Download</a
+        >
       </div>
     </header>
 
@@ -74,7 +83,14 @@
               <a class="btn primary big" id="hero-download" href="#download">
                 Für dein System herunterladen
               </a>
-              <a class="btn secondary big" href="#download">Alle Plattformen &amp; Pakete</a>
+              <a
+                class="btn secondary big"
+                href="#download"
+                data-umami-event="cta"
+                data-umami-event-target="download"
+                data-umami-event-location="hero-secondary"
+                >Alle Plattformen &amp; Pakete</a
+              >
             </div>
             <p class="hero-detected" id="hero-detected" aria-live="polite">Version 0.1.0 · macOS, Windows und Linux</p>
 
@@ -420,6 +436,11 @@
                 href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64.dmg"
                 data-name="DMG"
                 data-size="5,5 MB"
+                data-umami-event="download"
+                data-umami-event-file="Sprech-einfach_0.1.0_x64.dmg"
+                data-umami-event-platform="macos"
+                data-umami-event-package="dmg"
+                data-umami-event-source="card"
               >
                 DMG laden <span class="btn-meta">5,5 MB</span>
               </a>
@@ -469,6 +490,11 @@
                 href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64-setup.exe"
                 data-name="Installer"
                 data-size="3,8 MB"
+                data-umami-event="download"
+                data-umami-event-file="Sprech-einfach_0.1.0_x64-setup.exe"
+                data-umami-event-platform="windows"
+                data-umami-event-package="exe"
+                data-umami-event-source="card"
               >
                 Installer laden <span class="btn-meta">3,8 MB</span>
               </a>
@@ -502,6 +528,11 @@
                   <a
                     class="btn ghost small"
                     href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64_en-US.msi"
+                    data-umami-event="download"
+                    data-umami-event-file="Sprech-einfach_0.1.0_x64_en-US.msi"
+                    data-umami-event-platform="windows"
+                    data-umami-event-package="msi"
+                    data-umami-event-source="card"
                   >
                     MSI für IT-Verteilung <span class="btn-meta">5,5 MB</span>
                   </a>
@@ -538,6 +569,11 @@
                 href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_amd64.AppImage"
                 data-name="AppImage"
                 data-size="80 MB"
+                data-umami-event="download"
+                data-umami-event-file="Sprech-einfach_0.1.0_amd64.AppImage"
+                data-umami-event-platform="linux"
+                data-umami-event-package="appimage"
+                data-umami-event-source="card"
               >
                 AppImage laden <span class="btn-meta">80 MB</span>
               </a>
@@ -573,6 +609,11 @@
                   <a
                     class="btn ghost small"
                     href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_amd64.deb"
+                    data-umami-event="download"
+                    data-umami-event-file="Sprech-einfach_0.1.0_amd64.deb"
+                    data-umami-event-platform="linux"
+                    data-umami-event-package="deb"
+                    data-umami-event-source="card"
                   >
                     .deb · Debian/Ubuntu <span class="btn-meta">5,5 MB</span>
                   </a>
@@ -594,6 +635,11 @@
                   <a
                     class="btn ghost small"
                     href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach-0.1.0-1.x86_64.rpm"
+                    data-umami-event="download"
+                    data-umami-event-file="Sprech-einfach-0.1.0-1.x86_64.rpm"
+                    data-umami-event-platform="linux"
+                    data-umami-event-package="rpm"
+                    data-umami-event-source="card"
                   >
                     .rpm · Fedora/openSUSE <span class="btn-meta">5,6 MB</span>
                   </a>
@@ -699,7 +745,7 @@
             <h2 class="faq-title"><span class="slashes">//</span> Häufige Fragen</h2>
 
             <details class="panel faq-item">
-              <summary>Ist Sprech-einfach wirklich lokal?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="lokal">Ist Sprech-einfach wirklich lokal?</summary>
               <p>
                 Ja. Standardmässig läuft die Transkription mit Whisper über <code>whisper-rs</code> direkt
                 auf deiner CPU. Cloud-Anbieter und der optionale Rewrite sind aus, bis du sie in den
@@ -708,7 +754,7 @@
             </details>
 
             <details class="panel faq-item">
-              <summary>Warum erscheint beim ersten Start eine Sicherheitswarnung?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="sicherheitswarnung">Warum erscheint beim ersten Start eine Sicherheitswarnung?</summary>
               <p>
                 Die Pakete sind nicht notarisiert (macOS) bzw. nicht code-signiert (Windows). macOS:
                 im Finder <em>Rechtsklick → Öffnen</em>. Windows: im SmartScreen-Dialog <em>Weitere
@@ -717,7 +763,7 @@
             </details>
 
             <details class="panel faq-item">
-              <summary>Läuft Sprech-einfach auf Apple Silicon?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="apple-silicon">Läuft Sprech-einfach auf Apple Silicon?</summary>
               <p>
                 Der aktuelle Build ist für Intel-Macs (x64) gebaut und läuft auf Apple Silicon über
                 Rosetta 2. Ein nativ arm64-Build ist derzeit nicht enthalten.
@@ -725,7 +771,7 @@
             </details>
 
             <details class="panel faq-item">
-              <summary>Muss ich die Whisper-Modelle separat herunterladen?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="modelle">Muss ich die Whisper-Modelle separat herunterladen?</summary>
               <p>
                 Ja, die Pakete enthalten keine Modelle. In der App unter <em>Einstellungen → Modelle</em>
                 lädst du das Vorschau-Modell (<code>small</code>) und das Final-Modell (Standard:
@@ -735,7 +781,7 @@
             </details>
 
             <details class="panel faq-item">
-              <summary>Funktioniert das automatische Einfügen überall?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="einfuegen">Funktioniert das automatische Einfügen überall?</summary>
               <p>
                 Unter macOS braucht die App die Freigabe unter <em>Bedienungshilfen</em>. Unter Linux
                 brauchst du je nach Sitzung <code>xdotool</code> oder <code>wtype</code>/<code>ydotool</code>.
@@ -745,7 +791,7 @@
             </details>
 
             <details class="panel faq-item">
-              <summary>Welche Sprachen unterstützt die App?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="sprachen">Welche Sprachen unterstützt die App?</summary>
               <p>
                 Die Transkriptionssprache stellst du unter <em>Einstellungen → Hotkey &amp; Modus</em> ein
                 (Standard: <code>de</code>). Die lokalen Modelle sind mehrsprachige Whisper-Modelle.
@@ -768,13 +814,13 @@
           </span>
           <span>
             <strong>Sprech-einfach</strong> <span class="footer-ver">v0.1.0</span><br />
-            <small>Ein Produkt von <a href="https://leiser.ai/" rel="noopener">LEISER AI</a> · Lizenz MIT</small>
+            <small>Ein Produkt von <a href="https://leiser.ai/" rel="noopener" data-umami-event="outbound" data-umami-event-link="leiser-ai">LEISER AI</a> · Lizenz MIT</small>
           </span>
         </div>
         <div class="footer-links">
           <a href="#download">Downloads</a>
           <a href="#hinweise">Hinweise</a>
-          <a href="https://github.com/heinz-leiser-ai/Sprech-einfach-website" rel="noopener">Website-Repo</a>
+          <a href="https://github.com/heinz-leiser-ai/Sprech-einfach-website" rel="noopener" data-umami-event="outbound" data-umami-event-link="website-repo">Website-Repo</a>
           <span>© 2026 Leiser AI</span>
         </div>
       </div>

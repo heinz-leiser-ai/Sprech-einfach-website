@@ -58,7 +58,17 @@
         heroDetected.textContent =
           "Erkannt: " + OS_LABELS[os] + " (" + OS_ARCH[os] + ") · Version 0.1.0";
       }
+
+      heroButton.dataset.umamiEvent = "download";
+      heroButton.dataset.umamiEventFile = card.dataset.umamiEventFile || card.href.split("/").pop() || name;
+      heroButton.dataset.umamiEventPlatform = card.dataset.umamiEventPlatform || os;
+      heroButton.dataset.umamiEventPackage = card.dataset.umamiEventPackage || name.toLowerCase();
+      heroButton.dataset.umamiEventSource = "hero";
     }
+  } else if (heroButton) {
+    heroButton.dataset.umamiEvent = "cta";
+    heroButton.dataset.umamiEventTarget = "download";
+    heroButton.dataset.umamiEventLocation = "hero";
   }
 
   /* ---------- SHA-256 kopieren ---------- */
