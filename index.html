@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sprech-einfach – Lokales Diktat für macOS, Windows und Linux</title>
+    <meta
+      name="description"
+      content="Sprech-einfach ist ein lokales Diktat-Tool für macOS, Windows und Linux: Whisper auf der CPU, Live-Vorschau im schwebenden Overlay, optionale Cloud. Direkter Download für alle drei Systeme."
+    />
+    <meta name="theme-color" content="#030b08" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sprech-einfach – Lokales Diktat für macOS, Windows und Linux" />
+    <meta
+      property="og:description"
+      content="Sprechen statt tippen: Whisper läuft lokal auf deiner CPU, der Text landet an der Cursorposition. Kostenloser Download für macOS, Windows und Linux."
+    />
+    <meta property="og:url" content="https://heinz-leiser-ai.github.io/Sprech-einfach-website/" />
+    <meta property="og:image" content="https://heinz-leiser-ai.github.io/Sprech-einfach-website/assets/img/shot-live.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="wrap header-in">
+        <a class="brand" href="#top" aria-label="Sprech-einfach – zum Seitenanfang">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M5 11a7 7 0 0 0 14 0"></path>
+              <path d="M12 18v3"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Sprech-einfach</strong>
+            <small>// lokales Diktat</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Seitenbereiche">
+          <a href="#ablauf">Ablauf</a>
+          <a href="#funktionen">Funktionen</a>
+          <a href="#ansichten">Ansichten</a>
+          <a href="#hinweise">Hinweise</a>
+        </nav>
+
+        <a class="btn primary small header-cta" href="#download">Download</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Lokales Diktat für macOS, Windows &amp; Linux</p>
+            <h1>Sprechen statt tippen. <em>Dein Text bleibt bei dir.</em></h1>
+            <p class="lead">
+              Sprech-einfach nimmt deine Stimme auf, transkribiert live mit Whisper direkt auf der CPU und
+              fügt den fertigen Text an der Cursorposition ein – in der App deiner Wahl. Ohne Konto, ohne
+              Telemetrie, ohne dass dein Audio das Gerät verlässt.
+            </p>
+            <p class="hero-sub">
+              <span class="dot" aria-hidden="true"></span>
+              Cloud nur, wenn du sie ausdrücklich einschaltest.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn primary big" id="hero-download" href="#download">
+                Für dein System herunterladen
+              </a>
+              <a class="btn secondary big" href="#download">Alle Plattformen &amp; Pakete</a>
+            </div>
+            <p class="hero-detected" id="hero-detected" aria-live="polite">Version 0.1.0 · macOS, Windows und Linux</p>
+
+            <ul class="trust" aria-label="Eigenschaften">
+              <li><span class="chip">Lokal als Standard</span></li>
+              <li><span class="chip">Keine Historie</span></li>
+              <li><span class="chip">Keine Telemetrie</span></li>
+              <li><span class="chip">Lizenz MIT</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="panel hero-shot">
+              <img
+                src="assets/img/shot-live.webp"
+                alt=""
+                width="1600"
+                height="1200"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="panel overlay-float">
+              <img src="assets/img/shot-overlay.webp" alt="" width="1120" height="332" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ablauf -->
+      <section class="section" id="ablauf">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">In drei Schritten</p>
+            <h2><span class="slashes">//</span> So läuft ein Diktat</h2>
+            <p>
+              Hotkey drücken, sprechen, loslassen. Den Rest erledigen Aufnahme, Whisper und Nachbearbeitung –
+              der Text wird genau einmal eingefügt.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="panel step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Hotkey drücken</h3>
+              <p>
+                Standard ist <code>Cmd/Ctrl + Shift + Space</code>. Auf Wunsch startet und stoppt ein Druck
+                die Aufnahme, oder sie läuft, solange du die Tastenkombination gedrückt hältst.
+              </p>
+            </article>
+            <article class="panel step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Sprechen &amp; mitlesen</h3>
+              <p>
+                Im schwebenden Overlay erscheint der Live-Text: stabiles bereits hell, unsicherer Text
+                gedimmt. Die Vorschau läuft lokal, auch wenn du die Cloud eingeschaltet hast.
+              </p>
+            </article>
+            <article class="panel step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Loslassen &amp; fertig</h3>
+              <p>
+                Das Final-Modell dekodiert die ganze Aufnahme, die Regel-Pipeline räumt den Text auf, und
+                Sprech-einfach fügt ihn an der Cursorposition ein. Danach bleibt das Overlay mit dem
+                Ergebnis sichtbar.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funktionen -->
+      <section class="section" id="funktionen">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Was drin steckt</p>
+            <h2><span class="slashes">//</span> Funktionen</h2>
+            <p>
+              Eine einzelne Tauri-2-App (Rust + WebView), bewusst schlank gehalten – und standardmässig
+              komplett lokal.
+            </p>
+          </div>
+
+          <div class="features">
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">◈</span>
+              <h3>Lokal als Standard</h3>
+              <p>
+                Whisper läuft über <code>whisper-rs</code> (whisper.cpp) im selben Prozess auf der CPU – ohne
+                Python, ohne Hilfsprozess, ohne GPU. Geladene Modelle bleiben dauerhaft im Speicher.
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">◎</span>
+              <h3>Zweistufige Live-Vorschau</h3>
+              <p>
+                Ein schnelles Vorschau-Modell (<code>small</code>) liefert während des Sprechens
+                Teilresultate. Beim Loslassen dekodiert das Final-Modell (<code>turbo</code>) die vollständige
+                Aufnahme. Eingefügt wird genau einmal.
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">⌘</span>
+              <h3>Hotkey, Tray &amp; Overlay</h3>
+              <p>
+                Globaler Hotkey, schwebendes Fenster im Panzer-Glas-Look, Tray-Menü und unter macOS ein
+                Dock-Menü. Das Overlay lässt sich verschieben, einklappen und über das Tray-Symbol ein- und
+                ausblenden.
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">✎</span>
+              <h3>Nachbearbeitung offline</h3>
+              <p>
+                Füllwörter entfernen, Vokabular-Prompt für Whisper, wörtliche und Regex-Ersetzungen,
+                Leerraum normalisieren und den ersten Buchstaben gross schreiben – deterministisch und ohne
+                Netz.
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">☁</span>
+              <h3>Optionale Cloud</h3>
+              <p>
+                OpenAI-kompatible Whisper-Anbieter wie EW Gateway, OpenAI, Groq, DeepInfra, Fireworks oder
+                ein eigener Server. Die Live-Vorschau bleibt lokal, wenn ein Vorschau-Modell geladen ist.
+                Cloud-Fallback nur auf Wunsch.
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">◆</span>
+              <h3>Optionaler Rewrite</h3>
+              <p>
+                Ein Cloud-LLM korrigiert Grammatik, Rechtschreibung und Zeichensetzung – nur wenn du den
+                Rewrite einschaltest. Sonst bleibt es beim Regel-Text, und bei einem Fehler fällt die App
+                darauf zurück.
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">▣</span>
+              <h3>Datenschutz ernst gemeint</h3>
+              <p>
+                Keine Transkript-Historie, keine Telemetrie, Audio existiert nur im Arbeitsspeicher der
+                laufenden Aufnahme. API-Keys liegen im OS-Schlüsselbund (Linux: Datei mit Rechten
+                <code>0600</code>).
+              </p>
+            </article>
+
+            <article class="panel feature">
+              <span class="feat-icon" aria-hidden="true">✕</span>
+              <h3>Bewusst schlank</h3>
+              <p>
+                Keine Meetings, kein OCR, keine Plugins, keine Skriptsprache. Dafür ein kleines
+                Installationspaket, drei Betriebssysteme und eine MIT-Lizenz.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ansichten -->
+      <section class="section" id="ansichten">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Einblick</p>
+            <h2><span class="slashes">//</span> Ansichten der App</h2>
+            <p>Hauptfenster, Overlay, Modelle und Einstellungen im Panzer-Glas-Look. Klick auf ein Bild vergrössert es.</p>
+          </div>
+
+          <div class="gallery">
+            <button
+              class="panel shot"
+              type="button"
+              data-full="assets/img/shot-live.webp"
+              data-title="Diktieren mit Live-Text"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-live.webp"
+                  alt="Hauptfenster von Sprech-einfach beim Diktieren: Aufnahme läuft, Live-Text in Matrix-Schrift"
+                  loading="lazy"
+                  width="1600"
+                  height="1200"
+                />
+              </span>
+              <span class="shot-cap"><span>// 01 Diktieren · Live-Text</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+
+            <button
+              class="panel shot"
+              type="button"
+              data-full="assets/img/shot-final.webp"
+              data-title="Letztes Ergebnis"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-final.webp"
+                  alt="Hauptfenster mit letztem Ergebnis: Text wurde an der Cursorposition eingefügt"
+                  loading="lazy"
+                  width="1400"
+                  height="1050"
+                />
+              </span>
+              <span class="shot-cap"><span>// 02 Ergebnis eingefügt</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+
+            <button
+              class="panel shot wide"
+              type="button"
+              data-full="assets/img/shot-overlay.webp"
+              data-title="Schwebendes Overlay"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-overlay.webp"
+                  alt="Schwebendes Overlay im Panzer-Glas-Look mit Chips für Cloud und Nachbearbeitung"
+                  loading="lazy"
+                  width="1120"
+                  height="332"
+                />
+              </span>
+              <span class="shot-cap"><span>// 03 Schwebendes Overlay</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+
+            <button
+              class="panel shot"
+              type="button"
+              data-full="assets/img/shot-models.webp"
+              data-title="Whisper-Modelle"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-models.webp"
+                  alt="Modellverwaltung mit Whisper Small als Vorschau und Whisper Large v3 Turbo als Final-Modell"
+                  loading="lazy"
+                  width="1400"
+                  height="1050"
+                />
+              </span>
+              <span class="shot-cap"><span>// 04 Modelle verwalten</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+
+            <button
+              class="panel shot"
+              type="button"
+              data-full="assets/img/shot-cloud.webp"
+              data-title="Optionale Cloud"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-cloud.webp"
+                  alt="Cloud-Einstellungen mit Anbieter-Presets und Schalter für Cloud-Transkription"
+                  loading="lazy"
+                  width="1400"
+                  height="1050"
+                />
+              </span>
+              <span class="shot-cap"><span>// 05 Cloud nur auf Wunsch</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+
+            <button
+              class="panel shot"
+              type="button"
+              data-full="assets/img/shot-cleanup.webp"
+              data-title="Nachbearbeitung"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-cleanup.webp"
+                  alt="Nachbearbeitung mit Regel-Pipeline offline und optionalem Cloud-Rewrite"
+                  loading="lazy"
+                  width="1400"
+                  height="1050"
+                />
+              </span>
+              <span class="shot-cap"><span>// 06 Nachbearbeitung</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+
+            <button
+              class="panel shot"
+              type="button"
+              data-full="assets/img/shot-hotkey.webp"
+              data-title="Hotkey &amp; Modus"
+            >
+              <span class="shot-img">
+                <img
+                  src="assets/img/shot-hotkey.webp"
+                  alt="Einstellungen für Hotkey, Aufnahmemodus, Einfügen, Sprache und maximale Aufnahmedauer"
+                  loading="lazy"
+                  width="1400"
+                  height="1050"
+                />
+              </span>
+              <span class="shot-cap"><span>// 07 Hotkey &amp; Modus</span><span aria-hidden="true">[ + ]</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Downloads -->
+      <section class="section" id="download">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Direkt herunterladen</p>
+            <h2><span class="slashes">//</span> Download für Version 0.1.0</h2>
+            <p>
+              Wähle dein Betriebssystem. Die Pakete werden direkt aus den Releases dieses Repositorys
+              geladen – ohne Anmeldung, ohne Umweg.
+            </p>
+          </div>
+
+          <div class="callout warn">
+            <strong>Hinweis zur Sicherheitswarnung:</strong> Die Pakete sind nicht notarisiert (macOS) bzw.
+            nicht code-signiert (Windows). Beim ersten Start kann deshalb eine Warnung erscheinen – wie du
+            sie bestätigst, steht in den Installationshinweisen. Prüfe nach dem Download die SHA-256-Summe.
+          </div>
+
+          <div class="callout info">
+            <strong>Whisper-Modelle sind nicht im Paket enthalten.</strong> Lade sie nach dem ersten Start in
+            der App unter <em>Einstellungen → Modelle</em>: Vorschau <code>small</code> (ca. 181 MB), optional
+            <code>medium</code> (ca. 514 MB) oder <code>turbo</code> (ca. 547 MB) als Final-Modell. Die
+            Modelle werden per SHA-256 geprüft.
+          </div>
+
+          <div class="dl-grid">
+            <!-- macOS -->
+            <article class="panel dl-card" id="macos">
+              <div class="dl-head">
+                <h3>macOS</h3>
+                <span class="chip">Intel x64</span>
+              </div>
+              <p class="dl-note">
+                DMG öffnen und <em>Sprech-einfach</em> in den Programme-Ordner ziehen. Auf Apple Silicon
+                läuft der Intel-Build über Rosetta 2.
+              </p>
+              <a
+                class="btn primary block dl-main"
+                id="dl-macos"
+                href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64.dmg"
+                data-name="DMG"
+                data-size="5,5 MB"
+              >
+                DMG laden <span class="btn-meta">5,5 MB</span>
+              </a>
+              <p class="dl-file">Sprech-einfach_0.1.0_x64.dmg</p>
+
+              <div class="hash-block">
+                <span class="hash-label">SHA-256</span>
+                <div class="hash-row">
+                  <code class="hash" id="hash-macos">b6836588e8a01412e059c3f7a34e54fdeaed8517ae2917bab84bb78712e2a576</code>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    aria-live="polite"
+                    data-hash="b6836588e8a01412e059c3f7a34e54fdeaed8517ae2917bab84bb78712e2a576"
+                    aria-label="SHA-256 für macOS kopieren"
+                  >
+                    Kopieren
+                  </button>
+                </div>
+              </div>
+
+              <details class="dl-details">
+                <summary>Installationshinweis</summary>
+                <p>
+                  Beim ersten Start blockiert Gatekeeper die App eventuell. Dann im Finder mit
+                  <em>Rechtsklick → Öffnen</em> bestätigen. Für das automatische Einfügen brauchst du die
+                  Freigabe unter <em>Systemeinstellungen → Datenschutz &amp; Sicherheit → Bedienungshilfen</em>;
+                  ohne Freigabe bleibt der Text in der Zwischenablage. Der Mikrofonzugriff wird beim ersten
+                  Diktat abgefragt.
+                </p>
+              </details>
+            </article>
+
+            <!-- Windows -->
+            <article class="panel dl-card" id="windows">
+              <div class="dl-head">
+                <h3>Windows</h3>
+                <span class="chip">10 / 11 · x64</span>
+              </div>
+              <p class="dl-note">
+                Installer ausführen und fertig. Die MSI eignet sich für die Verteilung in Firmen oder per
+                Gruppenrichtlinie.
+              </p>
+              <a
+                class="btn primary block dl-main"
+                id="dl-windows"
+                href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64-setup.exe"
+                data-name="Installer"
+                data-size="3,8 MB"
+              >
+                Installer laden <span class="btn-meta">3,8 MB</span>
+              </a>
+              <p class="dl-file">Sprech-einfach_0.1.0_x64-setup.exe</p>
+
+              <div class="hash-block">
+                <span class="hash-label">SHA-256</span>
+                <div class="hash-row">
+                  <code class="hash" id="hash-windows">3977d2fb0fec0087f7de4ecd8198dd06ceab8b5987904f39cdee55694b55fdfa</code>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    aria-live="polite"
+                    data-hash="3977d2fb0fec0087f7de4ecd8198dd06ceab8b5987904f39cdee55694b55fdfa"
+                    aria-label="SHA-256 für Windows kopieren"
+                  >
+                    Kopieren
+                  </button>
+                </div>
+              </div>
+
+              <details class="dl-details">
+                <summary>Weitere Pakete &amp; Installationshinweis</summary>
+                <p>
+                  Beim ersten Start meldet sich eventuell SmartScreen: <em>Weitere Informationen → Trotzdem
+                  ausführen</em>. Für das automatische Einfügen sind keine besonderen Rechte nötig; in
+                  Administrator-Fenstern greift der Zwischenablage-Fallback. WebView2 ist auf Windows 10/11
+                  vorinstalliert.
+                </p>
+                <div class="alt-item">
+                  <a
+                    class="btn ghost small"
+                    href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64_en-US.msi"
+                  >
+                    MSI für IT-Verteilung <span class="btn-meta">5,5 MB</span>
+                  </a>
+                  <p class="dl-file">Sprech-einfach_0.1.0_x64_en-US.msi</p>
+                  <div class="hash-row">
+                    <code class="hash">d73be0bfc50df9cd829538e1acb5c581ae7a2483770e6950c931aedfcc029884</code>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      aria-live="polite"
+                      data-hash="d73be0bfc50df9cd829538e1acb5c581ae7a2483770e6950c931aedfcc029884"
+                      aria-label="SHA-256 für die Windows-MSI kopieren"
+                    >
+                      Kopieren
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </article>
+
+            <!-- Linux -->
+            <article class="panel dl-card" id="linux">
+              <div class="dl-head">
+                <h3>Linux</h3>
+                <span class="chip">x86_64</span>
+              </div>
+              <p class="dl-note">
+                AppImage herunterladen, ausführbar machen und starten. Alternativ gibt es Pakete für
+                Debian/Ubuntu und Fedora/openSUSE.
+              </p>
+              <a
+                class="btn primary block dl-main"
+                id="dl-linux"
+                href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_amd64.AppImage"
+                data-name="AppImage"
+                data-size="80 MB"
+              >
+                AppImage laden <span class="btn-meta">80 MB</span>
+              </a>
+              <p class="dl-file">Sprech-einfach_0.1.0_amd64.AppImage</p>
+
+              <div class="hash-block">
+                <span class="hash-label">SHA-256</span>
+                <div class="hash-row">
+                  <code class="hash" id="hash-linux">9ecdfca50082aaa513b8417925de7fe681e14e690327954a4fb7ffbf5425ba1c</code>
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    aria-live="polite"
+                    data-hash="9ecdfca50082aaa513b8417925de7fe681e14e690327954a4fb7ffbf5425ba1c"
+                    aria-label="SHA-256 für Linux kopieren"
+                  >
+                    Kopieren
+                  </button>
+                </div>
+              </div>
+
+              <details class="dl-details">
+                <summary>Weitere Pakete &amp; Installationshinweis</summary>
+                <p>
+                  AppImage: <code>chmod +x Sprech-einfach_0.1.0_amd64.AppImage</code> und starten; falls
+                  nötig, vorher <code>libfuse2</code> installieren. Für automatisches Einfügen brauchst du
+                  unter X11 <code>xdotool</code>, unter Wayland <code>wtype</code> oder <code>ydotool</code> –
+                  sonst bleibt der Text in der Zwischenablage. Der Tray braucht eine Desktop-Umgebung mit
+                  Status-Notifier und <code>libayatana-appindicator3</code>; globale Hotkeys sind unter X11
+                  zuverlässiger als unter Wayland.
+                </p>
+                <div class="alt-item">
+                  <a
+                    class="btn ghost small"
+                    href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_amd64.deb"
+                  >
+                    .deb · Debian/Ubuntu <span class="btn-meta">5,5 MB</span>
+                  </a>
+                  <p class="dl-file">Sprech-einfach_0.1.0_amd64.deb</p>
+                  <div class="hash-row">
+                    <code class="hash">03a200d1e2d7722bf6b87e0002dd9154883d8d6391bf3415326f2dab4f7c9e0d</code>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      aria-live="polite"
+                      data-hash="03a200d1e2d7722bf6b87e0002dd9154883d8d6391bf3415326f2dab4f7c9e0d"
+                      aria-label="SHA-256 für das Debian-Paket kopieren"
+                    >
+                      Kopieren
+                    </button>
+                  </div>
+                </div>
+                <div class="alt-item">
+                  <a
+                    class="btn ghost small"
+                    href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach-0.1.0-1.x86_64.rpm"
+                  >
+                    .rpm · Fedora/openSUSE <span class="btn-meta">5,6 MB</span>
+                  </a>
+                  <p class="dl-file">Sprech-einfach-0.1.0-1.x86_64.rpm</p>
+                  <div class="hash-row">
+                    <code class="hash">96e826b89ec734337f1b1f629277ddaf0ba62d050e1a3070eaac10bbe7a60643</code>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      aria-live="polite"
+                      data-hash="96e826b89ec734337f1b1f629277ddaf0ba62d050e1a3070eaac10bbe7a60643"
+                      aria-label="SHA-256 für das RPM-Paket kopieren"
+                    >
+                      Kopieren
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </article>
+          </div>
+
+          <div class="panel verify">
+            <h3><span class="slashes">//</span> Prüfsumme kontrollieren</h3>
+            <p>
+              Vergleiche die SHA-256-Summe nach dem Download mit der Angabe oben. macOS und Linux:
+            </p>
+            <pre><code>shasum -a 256 Sprech-einfach_0.1.0_x64.dmg</code></pre>
+            <p>Windows (PowerShell):</p>
+            <pre><code>Get-FileHash .\Sprech-einfach_0.1.0_x64-setup.exe -Algorithm SHA256</code></pre>
+            <p class="verify-note">
+              Alle Pakete stammen aus dem Release <code>v0.1.0</code> dieses Repositorys. Die Releases
+              liegen öffentlich auf GitHub, der Quellcode der App bleibt im privaten Repository.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hinweise -->
+      <section class="section" id="hinweise">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Vor dem Start</p>
+            <h2><span class="slashes">//</span> Voraussetzungen &amp; Datenschutz</h2>
+            <p>Was du auf deinem Rechner brauchst – und wo deine Daten bleiben.</p>
+          </div>
+
+          <div class="info-grid">
+            <article class="panel info-card">
+              <h3>Systemvoraussetzungen</h3>
+              <ul class="check-list">
+                <li><strong>Mikrofon</strong> und eine CPU – eine GPU ist nicht nötig.</li>
+                <li>
+                  <strong>macOS:</strong> Intel x64; auf Apple Silicon über Rosetta 2. Für das automatische
+                  Einfügen ist die Freigabe unter <em>Bedienungshilfen</em> nötig.
+                </li>
+                <li>
+                  <strong>Windows:</strong> Windows 10 oder 11 (x64), WebView2 ist vorinstalliert.
+                </li>
+                <li>
+                  <strong>Linux:</strong> x86_64, X11 oder Wayland. Für automatisches Einfügen
+                  <code>xdotool</code> (X11) bzw. <code>wtype</code>/<code>ydotool</code> (Wayland).
+                </li>
+                <li>
+                  <strong>Modelle:</strong> werden in der App geladen – <code>small</code> ca. 181 MB,
+                  <code>medium</code> ca. 514 MB, <code>turbo</code> ca. 547 MB.
+                </li>
+                <li>
+                  <strong>Tempo:</strong> Das Final-Modell <code>turbo</code> braucht auf einer CPU der
+                  Mittelklasse einige Sekunden pro kurzem Diktat; <code>small</code> ist deutlich schneller
+                  und eignet sich für schwächere Geräte als Final-Modell.
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel info-card">
+              <h3>Datenschutz &amp; Speicherorte</h3>
+              <ul class="check-list">
+                <li>
+                  <strong>Lokal als Standard:</strong> Audio verlässt dein Gerät nur, wenn du Cloud als
+                  Provider oder Cloud-Fallback einschaltest. Der optionale Rewrite sendet nur den bereits
+                  nachbearbeiteten Text.
+                </li>
+                <li>
+                  <strong>Keine Historie:</strong> Transkripte, Aufnahmen und Verläufe werden nicht
+                  gespeichert. Audio existiert nur im Arbeitsspeicher der laufenden Aufnahme.
+                </li>
+                <li><strong>Keine Telemetrie</strong> und kein Konto.</li>
+                <li>
+                  <strong>Konfiguration und Modelle</strong> liegen im App-Datenverzeichnis
+                  <code>ai.leiser.sprech-einfach</code> (macOS: <code>~/Library/Application Support</code>,
+                  Windows: <code>%APPDATA%</code>, Linux: <code>~/.local/share</code> bzw.
+                  <code>$XDG_DATA_HOME</code>).
+                </li>
+                <li>
+                  <strong>API-Keys</strong> liegen im OS-Schlüsselbund (macOS Keychain, Windows Credential
+                  Manager); unter Linux in <code>secrets.json</code> mit Rechten <code>0600</code>.
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="faq" id="faq">
+            <h2 class="faq-title"><span class="slashes">//</span> Häufige Fragen</h2>
+
+            <details class="panel faq-item">
+              <summary>Ist Sprech-einfach wirklich lokal?</summary>
+              <p>
+                Ja. Standardmässig läuft die Transkription mit Whisper über <code>whisper-rs</code> direkt
+                auf deiner CPU. Cloud-Anbieter und der optionale Rewrite sind aus, bis du sie in den
+                Einstellungen aktivierst.
+              </p>
+            </details>
+
+            <details class="panel faq-item">
+              <summary>Warum erscheint beim ersten Start eine Sicherheitswarnung?</summary>
+              <p>
+                Die Pakete sind nicht notarisiert (macOS) bzw. nicht code-signiert (Windows). macOS:
+                im Finder <em>Rechtsklick → Öffnen</em>. Windows: im SmartScreen-Dialog <em>Weitere
+                Informationen → Trotzdem ausführen</em>. Prüfe die Datei vorher über die SHA-256-Summe.
+              </p>
+            </details>
+
+            <details class="panel faq-item">
+              <summary>Läuft Sprech-einfach auf Apple Silicon?</summary>
+              <p>
+                Der aktuelle Build ist für Intel-Macs (x64) gebaut und läuft auf Apple Silicon über
+                Rosetta 2. Ein nativ arm64-Build ist derzeit nicht enthalten.
+              </p>
+            </details>
+
+            <details class="panel faq-item">
+              <summary>Muss ich die Whisper-Modelle separat herunterladen?</summary>
+              <p>
+                Ja, die Pakete enthalten keine Modelle. In der App unter <em>Einstellungen → Modelle</em>
+                lädst du das Vorschau-Modell (<code>small</code>) und das Final-Modell (Standard:
+                <code>turbo</code>). Jeder Download wird per Grösse und SHA-256 geprüft, bevor er aktiv
+                wird.
+              </p>
+            </details>
+
+            <details class="panel faq-item">
+              <summary>Funktioniert das automatische Einfügen überall?</summary>
+              <p>
+                Unter macOS braucht die App die Freigabe unter <em>Bedienungshilfen</em>. Unter Linux
+                brauchst du je nach Sitzung <code>xdotool</code> oder <code>wtype</code>/<code>ydotool</code>.
+                Fehlt die Freigabe oder das Werkzeug, bleibt der Text in der Zwischenablage – du kannst ihn
+                dort oder über das Kopier-Symbol im Overlay abholen.
+              </p>
+            </details>
+
+            <details class="panel faq-item">
+              <summary>Welche Sprachen unterstützt die App?</summary>
+              <p>
+                Die Transkriptionssprache stellst du unter <em>Einstellungen → Hotkey &amp; Modus</em> ein
+                (Standard: <code>de</code>). Die lokalen Modelle sind mehrsprachige Whisper-Modelle.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-in">
+        <div class="footer-brand">
+          <span class="brand-logo small" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M5 11a7 7 0 0 0 14 0"></path>
+              <path d="M12 18v3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>Sprech-einfach</strong> <span class="footer-ver">v0.1.0</span><br />
+            <small>Ein Produkt von LEISER AI · Lizenz MIT</small>
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#download">Downloads</a>
+          <a href="#hinweise">Hinweise</a>
+          <a href="https://github.com/heinz-leiser-ai/Sprech-einfach-website" rel="noopener">Website-Repo</a>
+          <span>© 2026 Leiser AI</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="panel lightbox-panel">
+        <div class="lightbox-head">
+          <span id="lightbox-title" class="lightbox-title"></span>
+          <button class="btn ghost small" type="button" data-close>Schliessen</button>
+        </div>
+        <img id="lightbox-img" alt="" />
+      </div>
+    </dialog>
+  </body>
+</html>
