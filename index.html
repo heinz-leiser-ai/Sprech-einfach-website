@@ -6,14 +6,14 @@
     <title>Sprech-einfach – Lokales Diktat für macOS, Windows und Linux</title>
     <meta
       name="description"
-      content="Sprech-einfach ist ein lokales Diktat-Tool für macOS, Windows und Linux: Whisper auf der CPU, Live-Vorschau im schwebenden Overlay, optionale Cloud. Direkter Download für alle drei Systeme."
+      content="Sprech-einfach ist ein lokales Diktat-Tool für macOS, Windows und Linux: Whisper und Cohere Transcribe auf der CPU, Live-Vorschau im schwebenden Overlay, optionale Cloud. Direkter Download für alle drei Systeme."
     />
     <meta name="theme-color" content="#030b08" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sprech-einfach – Lokales Diktat für macOS, Windows und Linux" />
     <meta
       property="og:description"
-      content="Sprechen statt tippen: Whisper läuft lokal auf deiner CPU, der Text landet an der Cursorposition. Kostenloser Download für macOS, Windows und Linux."
+      content="Sprechen statt tippen: Whisper und Cohere Transcribe laufen lokal auf deiner CPU, der Text landet an der Cursorposition. Kostenloser Download für macOS, Windows und Linux."
     />
     <meta property="og:url" content="https://heinz-leiser-ai.github.io/Sprech-einfach-website/" />
     <meta property="og:image" content="https://heinz-leiser-ai.github.io/Sprech-einfach-website/assets/img/shot-live.webp" />
@@ -70,9 +70,9 @@
             <p class="eyebrow">Lokales Diktat für macOS, Windows &amp; Linux</p>
             <h1>Sprechen statt tippen. <em>Dein Text bleibt bei dir.</em></h1>
             <p class="lead">
-              Sprech-einfach nimmt deine Stimme auf, transkribiert live mit Whisper direkt auf der CPU und
-              fügt den fertigen Text an der Cursorposition ein – in der App deiner Wahl. Ohne Konto, ohne
-              Telemetrie, ohne dass dein Audio das Gerät verlässt.
+              Sprech-einfach nimmt deine Stimme auf, transkribiert live mit Whisper oder Cohere Transcribe
+              direkt auf der CPU und fügt den fertigen Text an der Cursorposition ein – in der App deiner
+              Wahl. Ohne Konto, ohne Telemetrie, ohne dass dein Audio das Gerät verlässt.
             </p>
             <p class="hero-sub">
               <span class="dot" aria-hidden="true"></span>
@@ -126,8 +126,8 @@
             <p class="kicker">In drei Schritten</p>
             <h2><span class="slashes">//</span> So läuft ein Diktat</h2>
             <p>
-              Hotkey drücken, sprechen, loslassen. Den Rest erledigen Aufnahme, Whisper und Nachbearbeitung –
-              der Text wird genau einmal eingefügt.
+              Hotkey drücken, sprechen, loslassen. Den Rest erledigen Aufnahme, Whisper oder Cohere Transcribe
+              und die Nachbearbeitung – der Text wird genau einmal eingefügt.
             </p>
           </div>
 
@@ -178,7 +178,8 @@
               <span class="feat-icon" aria-hidden="true">◈</span>
               <h3>Lokal als Standard</h3>
               <p>
-                Whisper läuft über <code>whisper-rs</code> (whisper.cpp) im selben Prozess auf der CPU – ohne
+                Whisper läuft über <code>whisper-rs</code> (whisper.cpp), Cohere Transcribe 2 Nano über
+                <code>transcribe-cpp</code> (transcribe.cpp) – beides im selben Prozess auf der CPU, ohne
                 Python, ohne Hilfsprozess, ohne GPU. Geladene Modelle bleiben dauerhaft im Speicher.
               </p>
             </article>
@@ -187,9 +188,10 @@
               <span class="feat-icon" aria-hidden="true">◎</span>
               <h3>Zweistufige Live-Vorschau</h3>
               <p>
-                Ein schnelles Vorschau-Modell (<code>small</code>) liefert während des Sprechens
-                Teilresultate. Beim Loslassen dekodiert das Final-Modell (<code>turbo</code>) die vollständige
-                Aufnahme. Eingefügt wird genau einmal.
+                Ein schnelles Vorschau-Modell (<code>small</code> oder <code>cohere-nano</code>) liefert
+                während des Sprechens Teilresultate. Beim Loslassen dekodiert das Final-Modell
+                (<code>turbo</code> oder <code>cohere-nano</code>) die vollständige Aufnahme. Eingefügt wird
+                genau einmal.
               </p>
             </article>
 
@@ -209,7 +211,7 @@
               <p>
                 Füllwörter entfernen, Vokabular-Prompt für Whisper, wörtliche und Regex-Ersetzungen,
                 Leerraum normalisieren und den ersten Buchstaben gross schreiben – deterministisch und ohne
-                Netz.
+                Netz. Bei Cohere Transcribe entfällt der Prompt; die Ersetzungen wirken weiterhin.
               </p>
             </article>
 
@@ -218,8 +220,8 @@
               <h3>Optionale Cloud</h3>
               <p>
                 OpenAI-kompatible Whisper-Anbieter wie EW Gateway, OpenAI, Groq, DeepInfra, Fireworks oder
-                ein eigener Server. Die Live-Vorschau bleibt lokal, wenn ein Vorschau-Modell geladen ist.
-                Cloud-Fallback nur auf Wunsch.
+                ein eigener Server – dazu Cohere Transcribe. Die Live-Vorschau bleibt lokal, wenn ein
+                Vorschau-Modell geladen ist. Cloud-Fallback nur auf Wunsch.
               </p>
             </article>
 
@@ -323,15 +325,15 @@
               class="panel shot"
               type="button"
               data-full="assets/img/shot-models.webp"
-              data-title="Whisper-Modelle"
+              data-title="Lokale Modelle"
             >
               <span class="shot-img">
                 <img
                   src="assets/img/shot-models.webp"
-                  alt="Modellverwaltung mit Whisper Small als Vorschau und Whisper Large v3 Turbo als Final-Modell"
+                  alt="Modellverwaltung mit Whisper-Modellen und Cohere Transcribe 2 Nano als Vorschau- oder Final-Modell"
                   loading="lazy"
                   width="1400"
-                  height="1050"
+                  height="1285"
                 />
               </span>
               <span class="shot-cap"><span>// 04 Modelle verwalten</span><span aria-hidden="true">[ + ]</span></span>
@@ -346,10 +348,10 @@
               <span class="shot-img">
                 <img
                   src="assets/img/shot-cloud.webp"
-                  alt="Cloud-Einstellungen mit Anbieter-Presets und Schalter für Cloud-Transkription"
+                  alt="Cloud-Einstellungen mit Anbieter-Presets inkl. Cohere und Schalter für Cloud-Transkription"
                   loading="lazy"
                   width="1400"
-                  height="1050"
+                  height="1285"
                 />
               </span>
               <span class="shot-cap"><span>// 05 Cloud nur auf Wunsch</span><span aria-hidden="true">[ + ]</span></span>
@@ -413,10 +415,11 @@
           </div>
 
           <div class="callout info">
-            <strong>Whisper-Modelle sind nicht im Paket enthalten.</strong> Lade sie nach dem ersten Start in
-            der App unter <em>Einstellungen → Modelle</em>: Vorschau <code>small</code> (ca. 181 MB), optional
-            <code>medium</code> (ca. 514 MB) oder <code>turbo</code> (ca. 547 MB) als Final-Modell. Die
-            Modelle werden per SHA-256 geprüft.
+            <strong>Die Modelle sind nicht im Paket enthalten.</strong> Lade sie nach dem ersten Start in der
+            App unter <em>Einstellungen → Modelle</em>: <code>small</code> (ca. 181 MB) für die Vorschau,
+            <code>medium</code> (ca. 514 MB) oder <code>turbo</code> (ca. 547 MB) als Final-Modell und
+            <code>cohere-nano</code> (ca. 368 MB) für Vorschau oder Final. Die Modelle werden per SHA-256
+            geprüft.
           </div>
 
           <div class="dl-grid">
@@ -489,26 +492,26 @@
                 id="dl-windows"
                 href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_x64-setup.exe"
                 data-name="Installer"
-                data-size="3,8 MB"
+                data-size="5,1 MB"
                 data-umami-event="download"
                 data-umami-event-file="Sprech-einfach_0.1.0_x64-setup.exe"
                 data-umami-event-platform="windows"
                 data-umami-event-package="exe"
                 data-umami-event-source="card"
               >
-                Installer laden <span class="btn-meta">3,8 MB</span>
+                Installer laden <span class="btn-meta">5,1 MB</span>
               </a>
               <p class="dl-file">Sprech-einfach_0.1.0_x64-setup.exe</p>
 
               <div class="hash-block">
                 <span class="hash-label">SHA-256</span>
                 <div class="hash-row">
-                  <code class="hash" id="hash-windows">3977d2fb0fec0087f7de4ecd8198dd06ceab8b5987904f39cdee55694b55fdfa</code>
+                  <code class="hash" id="hash-windows">5956e6d02fcb24e897c84346180e49d940072fe689d8ad0ddb0eb195a1077c14</code>
                   <button
                     class="copy-btn"
                     type="button"
                     aria-live="polite"
-                    data-hash="3977d2fb0fec0087f7de4ecd8198dd06ceab8b5987904f39cdee55694b55fdfa"
+                    data-hash="5956e6d02fcb24e897c84346180e49d940072fe689d8ad0ddb0eb195a1077c14"
                     aria-label="SHA-256 für Windows kopieren"
                   >
                     Kopieren
@@ -534,16 +537,16 @@
                     data-umami-event-package="msi"
                     data-umami-event-source="card"
                   >
-                    MSI für IT-Verteilung <span class="btn-meta">5,5 MB</span>
+                    MSI für IT-Verteilung <span class="btn-meta">7,3 MB</span>
                   </a>
                   <p class="dl-file">Sprech-einfach_0.1.0_x64_en-US.msi</p>
                   <div class="hash-row">
-                    <code class="hash">d73be0bfc50df9cd829538e1acb5c581ae7a2483770e6950c931aedfcc029884</code>
+                    <code class="hash">21d9b3605f4a820caa67fa4e9817e348fcecead940eb86a00c6c4a2dc4b9d227</code>
                     <button
                       class="copy-btn"
                       type="button"
                       aria-live="polite"
-                      data-hash="d73be0bfc50df9cd829538e1acb5c581ae7a2483770e6950c931aedfcc029884"
+                      data-hash="21d9b3605f4a820caa67fa4e9817e348fcecead940eb86a00c6c4a2dc4b9d227"
                       aria-label="SHA-256 für die Windows-MSI kopieren"
                     >
                       Kopieren
@@ -568,26 +571,26 @@
                 id="dl-linux"
                 href="https://github.com/heinz-leiser-ai/Sprech-einfach-website/releases/download/v0.1.0/Sprech-einfach_0.1.0_amd64.AppImage"
                 data-name="AppImage"
-                data-size="80 MB"
+                data-size="82,5 MB"
                 data-umami-event="download"
                 data-umami-event-file="Sprech-einfach_0.1.0_amd64.AppImage"
                 data-umami-event-platform="linux"
                 data-umami-event-package="appimage"
                 data-umami-event-source="card"
               >
-                AppImage laden <span class="btn-meta">80 MB</span>
+                AppImage laden <span class="btn-meta">82,5 MB</span>
               </a>
               <p class="dl-file">Sprech-einfach_0.1.0_amd64.AppImage</p>
 
               <div class="hash-block">
                 <span class="hash-label">SHA-256</span>
                 <div class="hash-row">
-                  <code class="hash" id="hash-linux">9ecdfca50082aaa513b8417925de7fe681e14e690327954a4fb7ffbf5425ba1c</code>
+                  <code class="hash" id="hash-linux">34f687002810a2aae7a2746c501fe004a95586da166628d5576b54e7bfa4215a</code>
                   <button
                     class="copy-btn"
                     type="button"
                     aria-live="polite"
-                    data-hash="9ecdfca50082aaa513b8417925de7fe681e14e690327954a4fb7ffbf5425ba1c"
+                    data-hash="34f687002810a2aae7a2746c501fe004a95586da166628d5576b54e7bfa4215a"
                     aria-label="SHA-256 für Linux kopieren"
                   >
                     Kopieren
@@ -615,16 +618,16 @@
                     data-umami-event-package="deb"
                     data-umami-event-source="card"
                   >
-                    .deb · Debian/Ubuntu <span class="btn-meta">5,5 MB</span>
+                    .deb · Debian/Ubuntu <span class="btn-meta">12,8 MB</span>
                   </a>
                   <p class="dl-file">Sprech-einfach_0.1.0_amd64.deb</p>
                   <div class="hash-row">
-                    <code class="hash">03a200d1e2d7722bf6b87e0002dd9154883d8d6391bf3415326f2dab4f7c9e0d</code>
+                    <code class="hash">18370aad21fb170e89a2a3c8045131be586f351b60c0cbffe9707bed9b1426e5</code>
                     <button
                       class="copy-btn"
                       type="button"
                       aria-live="polite"
-                      data-hash="03a200d1e2d7722bf6b87e0002dd9154883d8d6391bf3415326f2dab4f7c9e0d"
+                      data-hash="18370aad21fb170e89a2a3c8045131be586f351b60c0cbffe9707bed9b1426e5"
                       aria-label="SHA-256 für das Debian-Paket kopieren"
                     >
                       Kopieren
@@ -641,16 +644,16 @@
                     data-umami-event-package="rpm"
                     data-umami-event-source="card"
                   >
-                    .rpm · Fedora/openSUSE <span class="btn-meta">5,6 MB</span>
+                    .rpm · Fedora/openSUSE <span class="btn-meta">12,8 MB</span>
                   </a>
                   <p class="dl-file">Sprech-einfach-0.1.0-1.x86_64.rpm</p>
                   <div class="hash-row">
-                    <code class="hash">96e826b89ec734337f1b1f629277ddaf0ba62d050e1a3070eaac10bbe7a60643</code>
+                    <code class="hash">0bf7c3c9632a8835fedb2f93e60eee0ce3fe74f37b178a56a710394f0625c574</code>
                     <button
                       class="copy-btn"
                       type="button"
                       aria-live="polite"
-                      data-hash="96e826b89ec734337f1b1f629277ddaf0ba62d050e1a3070eaac10bbe7a60643"
+                      data-hash="0bf7c3c9632a8835fedb2f93e60eee0ce3fe74f37b178a56a710394f0625c574"
                       aria-label="SHA-256 für das RPM-Paket kopieren"
                     >
                       Kopieren
@@ -703,13 +706,15 @@
                   <code>xdotool</code> (X11) bzw. <code>wtype</code>/<code>ydotool</code> (Wayland).
                 </li>
                 <li>
-                  <strong>Modelle:</strong> werden in der App geladen – <code>small</code> ca. 181 MB,
-                  <code>medium</code> ca. 514 MB, <code>turbo</code> ca. 547 MB.
+                  <strong>Modelle:</strong> werden in der App geladen – Whisper <code>small</code> ca. 181 MB,
+                  <code>medium</code> ca. 514 MB, <code>turbo</code> ca. 547 MB; <code>cohere-nano</code>
+                  ca. 368 MB (14 Sprachen inkl. Deutsch).
                 </li>
                 <li>
                   <strong>Tempo:</strong> Das Final-Modell <code>turbo</code> braucht auf einer CPU der
-                  Mittelklasse einige Sekunden pro kurzem Diktat; <code>small</code> ist deutlich schneller
-                  und eignet sich für schwächere Geräte als Final-Modell.
+                  Mittelklasse einige Sekunden pro kurzem Diktat; <code>cohere-nano</code> und
+                  <code>small</code> sind deutlich schneller und eignen sich für schwächere Geräte als
+                  Final-Modell.
                 </li>
               </ul>
             </article>
@@ -747,9 +752,9 @@
             <details class="panel faq-item">
               <summary data-umami-event="faq" data-umami-event-question="lokal">Ist Sprech-einfach wirklich lokal?</summary>
               <p>
-                Ja. Standardmässig läuft die Transkription mit Whisper über <code>whisper-rs</code> direkt
-                auf deiner CPU. Cloud-Anbieter und der optionale Rewrite sind aus, bis du sie in den
-                Einstellungen aktivierst.
+                Ja. Standardmässig läuft die Transkription mit Whisper über <code>whisper-rs</code> oder
+                Cohere Transcribe über <code>transcribe-cpp</code> direkt auf deiner CPU. Cloud-Anbieter und
+                der optionale Rewrite sind aus, bis du sie in den Einstellungen aktivierst.
               </p>
             </details>
 
@@ -771,11 +776,12 @@
             </details>
 
             <details class="panel faq-item">
-              <summary data-umami-event="faq" data-umami-event-question="modelle">Muss ich die Whisper-Modelle separat herunterladen?</summary>
+              <summary data-umami-event="faq" data-umami-event-question="modelle">Muss ich die Modelle separat herunterladen?</summary>
               <p>
                 Ja, die Pakete enthalten keine Modelle. In der App unter <em>Einstellungen → Modelle</em>
-                lädst du das Vorschau-Modell (<code>small</code>) und das Final-Modell (Standard:
-                <code>turbo</code>). Jeder Download wird per Grösse und SHA-256 geprüft, bevor er aktiv
+                lädst du ein Vorschau-Modell (z. B. <code>small</code> oder <code>cohere-nano</code>) und
+                ein Final-Modell (Standard: <code>turbo</code>, alternativ <code>cohere-nano</code> oder
+                <code>medium</code>). Jeder Download wird per Grösse und SHA-256 geprüft, bevor er aktiv
                 wird.
               </p>
             </details>
@@ -794,7 +800,8 @@
               <summary data-umami-event="faq" data-umami-event-question="sprachen">Welche Sprachen unterstützt die App?</summary>
               <p>
                 Die Transkriptionssprache stellst du unter <em>Einstellungen → Hotkey &amp; Modus</em> ein
-                (Standard: <code>de</code>). Die lokalen Modelle sind mehrsprachige Whisper-Modelle.
+                (Standard: <code>de</code>). Die lokalen Whisper-Modelle sind mehrsprachig, Cohere
+                Transcribe 2 Nano unterstützt 14 Sprachen inkl. Deutsch.
               </p>
             </details>
           </div>
