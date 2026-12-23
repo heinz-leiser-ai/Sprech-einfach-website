@@ -12,6 +12,7 @@ Direkt-Downloads für alle drei Betriebssysteme.
 
 ```
 index.html          Landing Page (Produkt, Funktionen, Ansichten, Downloads, Hinweise, FAQ)
+datenschutz.html    Datenschutzerklärung für Website und App (verlinkt aus Footer und DOI-Mail)
 assets/styles.css   Panzer-Glas-Theme (Farben und Formen aus der App)
 assets/app.js       Plattform-Erkennung für den Hero-Button, SHA-256 kopieren, Galerie-Lightbox
 assets/img/         App-Icon und Screenshots der Oberfläche (WebP)
