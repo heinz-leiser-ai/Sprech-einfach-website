@@ -1215,6 +1215,16 @@ h1 em {
   font-size: 10.5px;
 }
 
+.footer-brand small a {
+  color: #8dffb8;
+  text-decoration: none;
+}
+
+.footer-brand small a:hover {
+  color: #dcffee;
+  text-shadow: 0 0 10px rgba(61, 255, 138, 0.55);
+}
+
 .footer-ver {
   font-family: var(--mono);
   font-size: 10px;
