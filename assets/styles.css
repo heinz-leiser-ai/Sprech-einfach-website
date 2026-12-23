@@ -688,6 +688,7 @@ h1 em {
 .feature h3,
 .dl-card h3,
 .info-card h3,
+.install-panel h3,
 .verify h3 {
   margin: 0 0 8px;
   font-family: var(--mono);
@@ -793,6 +794,8 @@ h1 em {
 
 .shot.wide {
   grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 720px);
 }
 
 /* ---------- Downloads ---------- */
@@ -1036,6 +1039,57 @@ h1 em {
   color: var(--ink-2);
   font-size: 0.86rem;
   line-height: 1.6;
+}
+
+.install-panel {
+  --cut: 12px;
+  margin-bottom: 14px;
+  padding: 18px 22px;
+}
+
+.install-panel h3 {
+  margin-bottom: 10px;
+}
+
+.install-steps {
+  display: grid;
+  gap: 6px;
+  max-width: 900px;
+  margin: 0;
+  padding-left: 22px;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.install-steps li::marker {
+  color: #6bff9e;
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.install-panel em {
+  font-style: normal;
+  color: #d8ffe4;
+}
+
+.install-alt {
+  max-width: 900px;
+  margin: 12px 0 0;
+  color: var(--dim);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.install-panel code {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: #b9ffd4;
+  overflow-wrap: anywhere;
+}
+
+.dl-details a {
+  color: #8dffb8;
 }
 
 .alt-item {

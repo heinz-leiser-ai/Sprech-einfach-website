@@ -411,7 +411,38 @@
           <div class="callout warn">
             <strong>Hinweis zur Sicherheitswarnung:</strong> Die Pakete sind nicht notarisiert (macOS) bzw.
             nicht code-signiert (Windows). Beim ersten Start kann deshalb eine Warnung erscheinen – wie du
-            sie bestätigst, steht in den Installationshinweisen. Prüfe nach dem Download die SHA-256-Summe.
+            sie bestätigst, steht in den Installationshinweisen (macOS: <em>Systemeinstellungen →
+            Datenschutz &amp; Sicherheit → Trotzdem öffnen</em>). Prüfe nach dem Download die
+            SHA-256-Summe.
+          </div>
+
+          <div class="panel install-panel" id="macos-install">
+            <h3><span class="slashes">//</span> Weg über die Systemeinstellungen (empfohlen)</h3>
+            <ol class="install-steps">
+              <li>Im Warnfenster <em>OK</em> klicken.</li>
+              <li><em>Systemeinstellungen → Datenschutz &amp; Sicherheit</em> öffnen.</li>
+              <li>
+                Im Abschnitt <em>Sicherheit</em> steht, dass das DMG blockiert wurde → <em>Trotzdem
+                öffnen</em> klicken und mit Passwort oder Touch ID bestätigen.
+              </li>
+              <li>Das DMG öffnet sich. <em>Sprech-einfach</em> in den Ordner <em>Programme</em> ziehen.</li>
+              <li>
+                Beim ersten Start der App erscheint die Warnung erneut: wieder <em>Systemeinstellungen →
+                Datenschutz &amp; Sicherheit → Trotzdem öffnen</em> klicken (alternativ im Finder
+                Rechtsklick auf die App → <em>Öffnen</em>).
+              </li>
+              <li>
+                Mikrofonzugriff erlauben; für das automatische Einfügen unter <em>Datenschutz &amp;
+                Sicherheit → Bedienungshilfen</em> die Freigabe für Sprech-einfach einschalten. Ohne
+                Freigabe bleibt der Text in der Zwischenablage.
+              </li>
+            </ol>
+            <p class="install-alt">
+              Alternative per Terminal:
+              <code>xattr -d com.apple.quarantine ~/Downloads/Sprech-einfach_0.1.0_x64.dmg</code>
+              und nach dem Kopieren
+              <code>xattr -dr com.apple.quarantine /Applications/Sprech-einfach.app</code>.
+            </p>
           </div>
 
           <div class="callout info">
@@ -468,11 +499,11 @@
               <details class="dl-details">
                 <summary>Installationshinweis</summary>
                 <p>
-                  Beim ersten Start blockiert Gatekeeper die App eventuell. Dann im Finder mit
-                  <em>Rechtsklick → Öffnen</em> bestätigen. Für das automatische Einfügen brauchst du die
-                  Freigabe unter <em>Systemeinstellungen → Datenschutz &amp; Sicherheit → Bedienungshilfen</em>;
-                  ohne Freigabe bleibt der Text in der Zwischenablage. Der Mikrofonzugriff wird beim ersten
-                  Diktat abgefragt.
+                  Die Schritte für macOS (<a href="#macos-install">Systemeinstellungen → Datenschutz &amp;
+                  Sicherheit → Trotzdem öffnen</a>) stehen oben. Für das automatische Einfügen brauchst du
+                  die Freigabe unter <em>Systemeinstellungen → Datenschutz &amp; Sicherheit →
+                  Bedienungshilfen</em>; ohne Freigabe bleibt der Text in der Zwischenablage. Der
+                  Mikrofonzugriff wird beim ersten Diktat abgefragt.
                 </p>
               </details>
             </article>
@@ -761,9 +792,12 @@
             <details class="panel faq-item">
               <summary data-umami-event="faq" data-umami-event-question="sicherheitswarnung">Warum erscheint beim ersten Start eine Sicherheitswarnung?</summary>
               <p>
-                Die Pakete sind nicht notarisiert (macOS) bzw. nicht code-signiert (Windows). macOS:
-                im Finder <em>Rechtsklick → Öffnen</em>. Windows: im SmartScreen-Dialog <em>Weitere
-                Informationen → Trotzdem ausführen</em>. Prüfe die Datei vorher über die SHA-256-Summe.
+                Die Pakete sind nicht notarisiert (macOS) bzw. nicht code-signiert (Windows). macOS: im
+                Warnfenster <em>OK</em> klicken, dann <em>Systemeinstellungen → Datenschutz &amp;
+                Sicherheit</em> öffnen und im Abschnitt <em>Sicherheit</em> auf <em>Trotzdem öffnen</em>
+                klicken; beim ersten App-Start denselben Schritt wiederholen. Windows: im
+                SmartScreen-Dialog <em>Weitere Informationen → Trotzdem ausführen</em>. Prüfe die Datei
+                vorher über die SHA-256-Summe.
               </p>
             </details>
 
