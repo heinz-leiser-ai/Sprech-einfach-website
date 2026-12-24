@@ -28,16 +28,25 @@ worker/test/                Unit-Tests des Workers (`npm test`, Node 22+)
 
 ## Newsletter
 
-- Formular in `index.html` (`#newsletter`): E-Mail, optionaler Vorname, nicht vorangekreuztes
-  Pflicht-Häkchen, Honeypot-Feld. Absenden per `fetch` an `POST https://sprech-api.leiser.ai/newsletter`.
-- Kein JavaScript-Fallback: Das Formular ist auf JavaScript angewiesen (`novalidate`, JSON-POST).
+- Drei Einstiege, ein Endpunkt:
+  - kompaktes Formular im Hero direkt unter den Download-Buttons (`#newsletter-hero-form`),
+  - grosses Formular am Seitenende (`#newsletter`, E-Mail, optionaler Vorname),
+  - schliessbares Panel nach einem Download-Klick (`#download-nudge-form`), einmal pro Sitzung
+    (`sessionStorage`-Schlüssel `sprech-einfach-newsletter-nudge`) und nicht nach erfolgreicher Anmeldung.
+- Alle Formulare teilen sich die Logik in `assets/app.js` (`form[data-newsletter-form]`): E-Mail,
+  nicht vorangekreuztes Pflicht-Häkchen, Honeypot-Feld, Absenden per `fetch` an
+  `POST https://sprech-api.leiser.ai/newsletter`; Erfolg ersetzt die Felder durch den DOI-Hinweis.
+- Kein JavaScript-Fallback: Die Formulare sind auf JavaScript angewiesen (`novalidate`, JSON-POST).
 - Bestätigungsseite nach dem Klick auf den DOI-Link: `newsletter-bestaetigt.html`.
+- LEISER AI: schmaler Produktstreifen unter dem Hero (`.leiser-strip`) und ausführlicher Block am
+  Seitenende (`.leiser-promo`); beide verlinken auf https://leiser.ai/.
 - Brevo: Liste `16` («Sprech-einfach Updates»), DOI-Template `19`, Absender `noreply@leiser.ai`,
   Vorname als Attribut `VORNAME` (so heisst das Standard-Vornamensfeld im Brevo-Konto).
 - Schutz: erlaubte Herkunft (`ALLOWED_ORIGINS`), JSON-Pflicht, Grössenlimit, Honeypot, Validierung,
   5 Anfragen pro Minute und IP über das Cloudflare-Rate-Limit-Binding (plus lokaler Fallback).
-- Umami-Events: `newsletter-signup` nach erfolgreichem Absenden, `outbound` mit Link `leiser-ai` für
-  die Links auf https://leiser.ai/.
+- Umami-Events: `newsletter-signup` mit `location` (`hero`, `bottom`, `download-nudge`) nach
+  erfolgreichem Absenden, `newsletter-nudge` mit `location: download` beim Einblenden des Panels,
+  `outbound` mit Link `leiser-ai` für die Links auf https://leiser.ai/.
 
 ### Worker deployen
 

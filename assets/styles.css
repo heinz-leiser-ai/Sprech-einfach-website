@@ -615,6 +615,68 @@ h1 em {
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 
+/* ---------- LEISER AI Streifen ---------- */
+
+.leiser-strip {
+  padding: 0 0 clamp(30px, 4vw, 44px);
+}
+
+.leiser-strip-in {
+  --cut: 13px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding: 14px 18px;
+}
+
+.leiser-strip-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.leiser-strip-copy .kicker {
+  margin: 0 0 2px;
+  font-size: 9.5px;
+}
+
+.leiser-strip-title {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.strip-products {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip-products a {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #93d8ad;
+  text-decoration: none;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.strip-products a:hover {
+  color: #eafff1;
+  text-shadow: 0 0 10px rgba(61, 255, 138, 0.55);
+}
+
+.strip-cta {
+  flex-shrink: 0;
+}
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -1488,6 +1550,143 @@ h1 em {
   clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
 }
 
+/* ---------- Kompakte Newsletter-Formulare (Hero & Download-Panel) ---------- */
+
+.newsletter-form--compact {
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.newsletter-form--compact .newsletter-fields {
+  gap: 9px;
+}
+
+.newsletter-form--compact .form-kicker {
+  margin: 0;
+}
+
+.compact-title {
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #dcffee;
+  text-shadow: 0 0 10px rgba(61, 255, 138, 0.4);
+}
+
+.compact-lead {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.compact-lead strong {
+  color: #dcffee;
+}
+
+.compact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.compact-row .field {
+  gap: 4px;
+}
+
+.newsletter-form--compact input[type="email"],
+.newsletter-form--compact input[type="text"] {
+  padding: 9px 11px;
+}
+
+.compact-submit {
+  padding: 11px 15px;
+  white-space: nowrap;
+}
+
+.compact-consent {
+  gap: 8px;
+}
+
+.compact-consent input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+.compact-consent label {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.newsletter-form--compact .form-status {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.newsletter-form--compact .newsletter-done {
+  gap: 8px;
+  padding: 0;
+}
+
+.newsletter-form--compact .done-mark {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+.newsletter-form--compact .newsletter-done h3 {
+  font-size: 12px;
+}
+
+.newsletter-form--compact .newsletter-done-text {
+  font-size: 0.85rem;
+}
+
+.hero-newsletter {
+  --cut: 14px;
+  max-width: 560px;
+  margin-top: 20px;
+}
+
+.download-nudge {
+  --cut: 14px;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 140;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  margin: 0;
+  filter:
+    drop-shadow(0 0 10px rgba(61, 255, 138, 0.22))
+    drop-shadow(0 16px 34px rgba(0, 0, 0, 0.6));
+}
+
+.download-nudge:focus {
+  outline: none;
+}
+
+.nudge-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nudge-close {
+  flex-shrink: 0;
+  min-width: 30px;
+  padding: 4px 9px;
+  font-size: 15px;
+  line-height: 1.1;
+}
+
 .leiser-promo {
   margin-top: clamp(32px, 4vw, 48px);
   padding-top: clamp(28px, 3.5vw, 40px);
@@ -2013,6 +2212,17 @@ h1 em {
 
   .footer-in {
     align-items: flex-start;
+  }
+
+  .leiser-strip-in {
+    align-items: flex-start;
+  }
+
+  .download-nudge {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
   }
 
   .promo-head {

@@ -156,20 +156,35 @@
 
   /* ---------- Newsletter ---------- */
 
-  const newsletterForm = document.getElementById("newsletter-form");
+  const newsletterState = { signedUp: false };
 
-  if (newsletterForm) {
-    const endpoint = newsletterForm.getAttribute("action") || "https://sprech-api.leiser.ai/newsletter";
-    const fields = newsletterForm.querySelector(".newsletter-fields");
-    const done = newsletterForm.querySelector(".newsletter-done");
-    const doneText = newsletterForm.querySelector("[data-newsletter-done-text]");
-    const status = newsletterForm.querySelector(".form-status");
-    const submitButton = newsletterForm.querySelector('button[type="submit"]');
-    const resetButton = newsletterForm.querySelector("[data-newsletter-reset]");
-    const emailInput = newsletterForm.querySelector('input[name="email"]');
-    const firstNameInput = newsletterForm.querySelector('input[name="firstName"]');
-    const consentInput = newsletterForm.querySelector('input[name="consent"]');
-    const honeypotInput = newsletterForm.querySelector('input[name="website"]');
+  function looksLikeEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  function trackUmami(name, data) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(name, data);
+      }
+    } catch {
+      // Statistik darf die Anmeldung nicht stören.
+    }
+  }
+
+  document.querySelectorAll("form[data-newsletter-form]").forEach((form) => {
+    const endpoint = form.getAttribute("action") || "https://sprech-api.leiser.ai/newsletter";
+    const location = form.dataset.newsletterLocation || "unbekannt";
+    const fields = form.querySelector(".newsletter-fields");
+    const done = form.querySelector(".newsletter-done");
+    const doneText = form.querySelector("[data-newsletter-done-text]");
+    const status = form.querySelector(".form-status");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const resetButton = form.querySelector("[data-newsletter-reset]");
+    const emailInput = form.querySelector('input[name="email"]');
+    const firstNameInput = form.querySelector('input[name="firstName"]');
+    const consentInput = form.querySelector('input[name="consent"]');
+    const honeypotInput = form.querySelector('input[name="website"]');
     const submitMarkup = submitButton ? submitButton.innerHTML : "";
 
     function setStatus(message, state) {
@@ -184,10 +199,6 @@
       }
     }
 
-    function looksLikeEmail(value) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-    }
-
     function clearErrorOnInput() {
       if (status && status.dataset.state === "error") {
         setStatus("", "");
@@ -197,16 +208,6 @@
       }
       if (consentInput) {
         consentInput.removeAttribute("aria-invalid");
-      }
-    }
-
-    function trackNewsletterSignup() {
-      try {
-        if (window.umami && typeof window.umami.track === "function") {
-          window.umami.track("newsletter-signup");
-        }
-      } catch {
-        // Statistik darf die Anmeldung nicht stören.
       }
     }
 
@@ -225,7 +226,8 @@
         done.focus({ preventScroll: true });
       }
       setStatus("", "");
-      trackNewsletterSignup();
+      newsletterState.signedUp = true;
+      trackUmami("newsletter-signup", { location });
     }
 
     if (resetButton) {
@@ -236,7 +238,7 @@
         if (fields) {
           fields.hidden = false;
         }
-        newsletterForm.reset();
+        form.reset();
         clearErrorOnInput();
         if (emailInput) {
           emailInput.focus();
@@ -248,7 +250,7 @@
       emailInput.addEventListener("input", clearErrorOnInput);
       consentInput.addEventListener("change", clearErrorOnInput);
 
-      newsletterForm.addEventListener("submit", (event) => {
+      form.addEventListener("submit", (event) => {
         event.preventDefault();
 
         const email = emailInput.value.trim();
@@ -329,5 +331,62 @@
           });
       });
     }
+  });
+
+  /* ---------- Newsletter-Hinweis nach dem Download-Klick ---------- */
+
+  const downloadNudge = document.getElementById("download-nudge-form");
+  const NUDGE_KEY = "sprech-einfach-newsletter-nudge";
+
+  if (downloadNudge) {
+    const nudgeClose = downloadNudge.querySelector("[data-download-nudge-close]");
+
+    function nudgeAlreadyShown() {
+      try {
+        return window.sessionStorage.getItem(NUDGE_KEY) === "1";
+      } catch {
+        return false;
+      }
+    }
+
+    function markNudgeShown() {
+      try {
+        window.sessionStorage.setItem(NUDGE_KEY, "1");
+      } catch {
+        // Ohne sessionStorage erscheint der Hinweis bei jedem Klick – auch gut.
+      }
+    }
+
+    function openDownloadNudge() {
+      if (newsletterState.signedUp || !downloadNudge.hidden || nudgeAlreadyShown()) {
+        return;
+      }
+      downloadNudge.hidden = false;
+      markNudgeShown();
+      downloadNudge.focus({ preventScroll: true });
+      trackUmami("newsletter-nudge", { location: "download" });
+    }
+
+    function closeDownloadNudge() {
+      downloadNudge.hidden = true;
+    }
+
+    if (nudgeClose) {
+      nudgeClose.addEventListener("click", closeDownloadNudge);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !downloadNudge.hidden) {
+        closeDownloadNudge();
+      }
+    });
+
+    document
+      .querySelectorAll('a[data-umami-event="download"], a[href*="/releases/download/"]')
+      .forEach((link) => {
+        link.addEventListener("click", () => {
+          window.setTimeout(openDownloadNudge, 60);
+        });
+      });
   }
 })();
