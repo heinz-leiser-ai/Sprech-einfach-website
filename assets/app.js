@@ -56,7 +56,7 @@
 
       if (heroDetected) {
         heroDetected.textContent =
-          "Erkannt: " + OS_LABELS[os] + " (" + OS_ARCH[os] + ") · Version 0.1.0";
+          "Erkannt: " + OS_LABELS[os] + " (" + OS_ARCH[os] + ") · Version 0.2.0";
       }
 
       heroButton.dataset.umamiEvent = "download";
