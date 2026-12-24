@@ -1,0 +1,10 @@
+{
+  "name": "sprech-einfach-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler@4.177.0 dev",
+    "deploy": "npx wrangler@4.177.0 deploy",
+    "test": "node --test"
+  }
+}

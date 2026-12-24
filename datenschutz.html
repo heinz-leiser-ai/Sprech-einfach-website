@@ -58,7 +58,7 @@
           <header class="legal-head">
             <p class="kicker">Rechtliches</p>
             <h1 class="legal-title"><span class="slashes">//</span> Datenschutzerklärung</h1>
-            <p class="legal-meta">Stand: 23. Dezember 2026</p>
+            <p class="legal-meta">Stand: 24. Dezember 2026</p>
           </header>
 
           <div class="panel callout info legal-summary">
@@ -196,12 +196,22 @@
                 <li>E-Mail-Adresse und optionaler Vorname</li>
                 <li>Zeitpunkt der Anmeldung und der Bestätigung sowie technische Nachweise der Einwilligung (Double-Opt-In)</li>
                 <li>
+                  Beim Absenden des Formulars werden Verbindungsdaten wie deine IP-Adresse kurzzeitig verarbeitet, um
+                  automatisierte Anmeldungen und Missbrauch zu begrenzen.
+                </li>
+                <li>
                   Im Newsletter erfasst Brevo Öffnungen und Klicks, um Versand und Inhalte auszuwerten; du kannst solche
                   Zählungen in deinem Mailprogramm einschränken.
                 </li>
               </ul>
 
               <h3>4.3 Anbieter und Auftragsverarbeitung</h3>
+              <p>
+                Das Anmeldeformular wird über einen <strong>Cloudflare Worker</strong> unter
+                <code>sprech-api.leiser.ai</code> entgegengenommen (Cloudflare, Inc., 101 Townsend St, San Francisco, CA
+                94107, USA; für Nutzer im EWR Cloudflare Germany GmbH, Berlin). Der Worker leitet die Anmeldung an
+                Brevo weiter und begrenzt Anfragen pro IP-Adresse.
+              </p>
               <p>
                 Für den Versand nutzen wir <strong>Brevo</strong> (ehemals Sendinblue). Anbieter ist die Sendinblue GmbH,
                 Köpenicker Str. 126, 10179 Berlin, Deutschland. Mit Brevo besteht ein Auftragsverarbeitungsvertrag (AVV);
@@ -427,6 +437,7 @@
         </div>
         <div class="footer-links">
           <a href="index.html">Startseite</a>
+          <a href="index.html#newsletter">Newsletter</a>
           <a href="index.html#hinweise">Hinweise</a>
           <a href="https://www.leiser.ai/impressum" rel="noopener">Impressum</a>
           <a href="https://github.com/heinz-leiser-ai/Sprech-einfach-website" rel="noopener" data-umami-event="outbound" data-umami-event-link="website-repo">Website-Repo</a>

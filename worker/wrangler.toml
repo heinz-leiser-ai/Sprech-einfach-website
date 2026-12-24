@@ -1,0 +1,30 @@
+name = "sprech-einfach-api"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+workers_dev = false
+preview_urls = false
+
+# Cloudflare legt für die Custom Domain den DNS-Eintrag automatisch an,
+# sobald der Worker im Konto mit der Zone leiser.ai deployt wird.
+routes = [
+  { pattern = "sprech-api.leiser.ai", custom_domain = true },
+]
+
+[vars]
+ALLOWED_ORIGINS = "https://heinz-leiser-ai.github.io"
+CONFIRM_URL = "https://heinz-leiser-ai.github.io/Sprech-einfach-website/newsletter-bestaetigt.html"
+BREVO_LIST_ID = "16"
+BREVO_TEMPLATE_ID = "19"
+BREVO_FIRSTNAME_ATTRIBUTE = "VORNAME"
+
+# 5 Anmeldeversuche pro Minute und IP (ungefähres Limit pro Cloudflare-Standort).
+[[ratelimits]]
+name = "NEWSLETTER_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# Secret BREVO_API_KEY wird nicht hier abgelegt:
+#   npx wrangler@4.177.0 secret put BREVO_API_KEY

@@ -153,4 +153,181 @@
       closeButton.addEventListener("click", () => dialog.close());
     }
   }
+
+  /* ---------- Newsletter ---------- */
+
+  const newsletterForm = document.getElementById("newsletter-form");
+
+  if (newsletterForm) {
+    const endpoint = newsletterForm.getAttribute("action") || "https://sprech-api.leiser.ai/newsletter";
+    const fields = newsletterForm.querySelector(".newsletter-fields");
+    const done = newsletterForm.querySelector(".newsletter-done");
+    const doneText = newsletterForm.querySelector("[data-newsletter-done-text]");
+    const status = newsletterForm.querySelector(".form-status");
+    const submitButton = newsletterForm.querySelector('button[type="submit"]');
+    const resetButton = newsletterForm.querySelector("[data-newsletter-reset]");
+    const emailInput = newsletterForm.querySelector('input[name="email"]');
+    const firstNameInput = newsletterForm.querySelector('input[name="firstName"]');
+    const consentInput = newsletterForm.querySelector('input[name="consent"]');
+    const honeypotInput = newsletterForm.querySelector('input[name="website"]');
+    const submitMarkup = submitButton ? submitButton.innerHTML : "";
+
+    function setStatus(message, state) {
+      if (!status) {
+        return;
+      }
+      status.textContent = message;
+      if (state) {
+        status.dataset.state = state;
+      } else {
+        delete status.dataset.state;
+      }
+    }
+
+    function looksLikeEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    }
+
+    function clearErrorOnInput() {
+      if (status && status.dataset.state === "error") {
+        setStatus("", "");
+      }
+      if (emailInput) {
+        emailInput.removeAttribute("aria-invalid");
+      }
+      if (consentInput) {
+        consentInput.removeAttribute("aria-invalid");
+      }
+    }
+
+    function trackNewsletterSignup() {
+      try {
+        if (window.umami && typeof window.umami.track === "function") {
+          window.umami.track("newsletter-signup");
+        }
+      } catch {
+        // Statistik darf die Anmeldung nicht stören.
+      }
+    }
+
+    function showSuccess(email) {
+      if (fields) {
+        fields.hidden = true;
+      }
+      if (done) {
+        done.hidden = false;
+        if (doneText) {
+          doneText.textContent =
+            "Wir haben dir eine Bestätigungsmail an " +
+            email +
+            " geschickt. Klicke auf den Link in der E-Mail, um deine Anmeldung abzuschliessen.";
+        }
+        done.focus({ preventScroll: true });
+      }
+      setStatus("", "");
+      trackNewsletterSignup();
+    }
+
+    if (resetButton) {
+      resetButton.addEventListener("click", () => {
+        if (done) {
+          done.hidden = true;
+        }
+        if (fields) {
+          fields.hidden = false;
+        }
+        newsletterForm.reset();
+        clearErrorOnInput();
+        if (emailInput) {
+          emailInput.focus();
+        }
+      });
+    }
+
+    if (emailInput && consentInput && submitButton) {
+      emailInput.addEventListener("input", clearErrorOnInput);
+      consentInput.addEventListener("change", clearErrorOnInput);
+
+      newsletterForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+        const firstName = firstNameInput ? firstNameInput.value.trim() : "";
+
+        if (email === "" || !looksLikeEmail(email) || !emailInput.checkValidity()) {
+          setStatus("Bitte gib eine gültige E-Mail-Adresse ein.", "error");
+          emailInput.setAttribute("aria-invalid", "true");
+          emailInput.focus();
+          return;
+        }
+        if (!consentInput.checked) {
+          setStatus(
+            "Bitte bestätige das Häkchen für Updates und neue Tools von LEISER AI.",
+            "error"
+          );
+          consentInput.setAttribute("aria-invalid", "true");
+          consentInput.focus();
+          return;
+        }
+
+        const payload = {
+          email,
+          firstName,
+          consent: true,
+          website: honeypotInput ? honeypotInput.value : "",
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Wird gesendet …";
+        setStatus("", "");
+
+        fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        })
+          .then(async (response) => {
+            let data = null;
+            try {
+              data = await response.json();
+            } catch {
+              data = null;
+            }
+            return { response, data };
+          })
+          .then(({ response, data }) => {
+            if (response.ok && data && data.ok) {
+              showSuccess(email);
+              return;
+            }
+            if (response.status === 429) {
+              setStatus(
+                (data && data.message) ||
+                  "Zu viele Anfragen in kurzer Zeit. Bitte warte einen Moment und versuche es erneut.",
+                "error"
+              );
+              return;
+            }
+            setStatus(
+              (data && data.message) ||
+                "Die Anmeldung hat gerade nicht geklappt. Bitte versuche es in ein paar Minuten erneut.",
+              "error"
+            );
+          })
+          .catch(() => {
+            setStatus(
+              "Keine Verbindung zum Anmeldedienst. Bitte prüfe deine Internetverbindung und versuche es erneut.",
+              "error"
+            );
+          })
+          .finally(() => {
+            submitButton.disabled = false;
+            submitButton.innerHTML = submitMarkup;
+          });
+      });
+    }
+  }
 })();

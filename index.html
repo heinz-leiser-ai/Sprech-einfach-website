@@ -834,6 +834,228 @@
           </div>
         </div>
       </section>
+
+      <!-- Newsletter & LEISER AI -->
+      <section class="section newsletter-section" id="newsletter">
+        <div class="wrap">
+          <div class="newsletter-layout">
+            <div class="newsletter-copy">
+              <div class="section-head">
+                <p class="kicker">Freiwillig &amp; selten</p>
+                <h2><span class="slashes">//</span> Bleib auf dem Laufenden</h2>
+                <p>
+                  Wir bauen Sprech-einfach und weitere Tools in Heiden im Appenzellerland. Mit
+                  <strong>«Sprech-einfach Updates»</strong> erfährst du wenige Male pro Jahr von neuen
+                  Versionen, Funktionen und neuen Tools von LEISER AI.
+                </p>
+              </div>
+              <ul class="check-list newsletter-points">
+                <li>
+                  <strong>Double-Opt-In:</strong> Du bekommst zuerst eine Bestätigungsmail und bist erst
+                  nach deinem Klick auf den Link dabei.
+                </li>
+                <li>
+                  <strong>Wenige Male pro Jahr:</strong> Updates und neue Tools von LEISER AI – kein Spam,
+                  kein Weiterverkauf deiner Adresse.
+                </li>
+                <li>
+                  <strong>Jederzeit abmeldbar:</strong> über den Link in jeder E-Mail oder per Nachricht an
+                  uns. Die App bleibt davon unberührt.
+                </li>
+              </ul>
+            </div>
+
+            <form
+              class="panel newsletter-form"
+              id="newsletter-form"
+              action="https://sprech-api.leiser.ai/newsletter"
+              method="post"
+              novalidate
+              aria-labelledby="newsletter-form-title"
+            >
+              <p class="form-kicker" id="newsletter-form-title">
+                Newsletter «Sprech-einfach Updates»
+              </p>
+
+              <div class="newsletter-fields">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="newsletter-email">E-Mail</label>
+                    <input
+                      id="newsletter-email"
+                      name="email"
+                      type="email"
+                      inputmode="email"
+                      autocomplete="email"
+                      placeholder="du@beispiel.ch"
+                      maxlength="254"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="newsletter-firstname">Vorname <span class="optional">(optional)</span></label>
+                    <input
+                      id="newsletter-firstname"
+                      name="firstName"
+                      type="text"
+                      autocomplete="given-name"
+                      placeholder="Dein Vorname"
+                      maxlength="60"
+                    />
+                  </div>
+                </div>
+
+                <div class="consent">
+                  <input
+                    id="newsletter-consent"
+                    name="consent"
+                    type="checkbox"
+                    value="yes"
+                    required
+                  />
+                  <label for="newsletter-consent">
+                    Ich möchte Updates und neue Tools von LEISER AI per E-Mail erhalten. Die Anmeldung ist
+                    freiwillig und jederzeit abmeldbar. Mehr in der
+                    <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.
+                  </label>
+                </div>
+
+                <div class="hp-field" aria-hidden="true">
+                  <label for="newsletter-website">Website</label>
+                  <input
+                    id="newsletter-website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <p class="form-status" id="newsletter-status" role="status" aria-live="polite"></p>
+
+                <button class="btn primary block" type="submit">
+                  Anmeldung anfordern <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="newsletter-note">
+                  Wir schicken dir zuerst eine Bestätigungsmail von <code>noreply@leiser.ai</code>. Erst
+                  nach deinem Klick bist du in der Liste – ohne Bestätigung keine Newsletter.
+                </p>
+              </div>
+
+              <div class="newsletter-done" id="newsletter-done" hidden tabindex="-1">
+                <span class="done-mark" aria-hidden="true">✓</span>
+                <h3>Fast geschafft!</h3>
+                <p class="newsletter-done-text" data-newsletter-done-text>
+                  Wir haben dir eine Bestätigungsmail geschickt. Klicke auf den Link in der E-Mail, um deine
+                  Anmeldung abzuschliessen.
+                </p>
+                <p class="newsletter-note">
+                  Nichts angekommen? Prüfe auch den Spam-Ordner oder versuche es in ein paar Minuten noch
+                  einmal.
+                </p>
+                <button class="btn ghost small" type="button" data-newsletter-reset>
+                  Andere Adresse anmelden
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="leiser-promo" aria-labelledby="leiser-promo-title">
+            <div class="promo-head">
+              <div class="promo-head-copy">
+                <p class="kicker">Mehr von LEISER AI</p>
+                <h3 id="leiser-promo-title">Mehr aus dem Appenzellerland.</h3>
+                <p>
+                  Sprech-einfach ist nicht alles: Wir bauen weitere Tools, die deine Daten in Europa lassen –
+                  vom Büro-Paket über Feedback-Software bis zur Schule.
+                </p>
+              </div>
+              <a
+                class="btn secondary promo-cta"
+                href="https://leiser.ai/"
+                rel="noopener"
+                data-umami-event="outbound"
+                data-umami-event-link="leiser-ai"
+                data-umami-event-location="promo-cta"
+                >leiser.ai entdecken <span aria-hidden="true">→</span></a
+              >
+            </div>
+
+            <div class="promo-grid">
+              <a
+                class="panel promo-card"
+                href="https://leiser.ai/#products"
+                rel="noopener"
+                data-umami-event="outbound"
+                data-umami-event-link="leiser-ai"
+                data-umami-event-location="promo-nova"
+              >
+                <span class="promo-top">
+                  <span class="promo-name">Nova Suite</span>
+                  <span class="chip">Beta</span>
+                </span>
+                <span class="promo-desc">
+                  Dein ganzes Büro in neun Apps – Mail, Write, Tables, Present, Files, Notes, Connect, Lens
+                  und Hub.
+                </span>
+                <span class="promo-more" aria-hidden="true">Mehr auf leiser.ai →</span>
+              </a>
+
+              <a
+                class="panel promo-card"
+                href="https://leiser.ai/#products"
+                rel="noopener"
+                data-umami-event="outbound"
+                data-umami-event-link="leiser-ai"
+                data-umami-event-location="promo-looply"
+              >
+                <span class="promo-top">
+                  <span class="promo-name">Looply</span>
+                  <span class="chip">Beta</span>
+                </span>
+                <span class="promo-desc">
+                  Aus Feedback wird eine Roadmap: Feedback direkt im Produkt sammeln und die Community
+                  abstimmen lassen.
+                </span>
+                <span class="promo-more" aria-hidden="true">Mehr auf leiser.ai →</span>
+              </a>
+
+              <a
+                class="panel promo-card"
+                href="https://leiser.ai/#products"
+                rel="noopener"
+                data-umami-event="outbound"
+                data-umami-event-link="leiser-ai"
+                data-umami-event-location="promo-peak"
+              >
+                <span class="promo-top">
+                  <span class="promo-name">Peak</span>
+                  <span class="chip">Fitness</span>
+                </span>
+                <span class="promo-desc">Fitness-App für Krafttraining ohne Ablenkung.</span>
+                <span class="promo-more" aria-hidden="true">Mehr auf leiser.ai →</span>
+              </a>
+
+              <a
+                class="panel promo-card"
+                href="https://leiser.ai/#products"
+                rel="noopener"
+                data-umami-event="outbound"
+                data-umami-event-link="leiser-ai"
+                data-umami-event-location="promo-swiss-teach"
+              >
+                <span class="promo-top">
+                  <span class="promo-name">Swiss Teach AI</span>
+                  <span class="chip">Schule</span>
+                </span>
+                <span class="promo-desc">KI für Schweizer Lehrpersonen, nach Lehrplan 21.</span>
+                <span class="promo-more" aria-hidden="true">Mehr auf leiser.ai →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -854,6 +1076,7 @@
         <div class="footer-links">
           <a href="#download">Downloads</a>
           <a href="#hinweise">Hinweise</a>
+          <a href="#newsletter">Newsletter</a>
           <a href="datenschutz.html">Datenschutz</a>
           <a href="https://github.com/heinz-leiser-ai/Sprech-einfach-website" rel="noopener" data-umami-event="outbound" data-umami-event-link="website-repo">Website-Repo</a>
           <span>© 2026 Leiser AI</span>
