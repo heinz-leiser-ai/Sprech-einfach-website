@@ -16,6 +16,18 @@ CONFIRM_URL = "https://heinz-leiser-ai.github.io/Sprech-einfach-website/newslett
 BREVO_LIST_ID = "16"
 BREVO_TEMPLATE_ID = "19"
 BREVO_FIRSTNAME_ATTRIBUTE = "VORNAME"
+FEEDBACK_NOTIFY_TO = "info@leiser.ai"
+# Öffentlicher Turnstile-Sitekey (Sitekey ist kein Secret). Nach dem Anlegen
+# des Widgets für heinz-leiser-ai.github.io hier eintragen und neu deployen.
+TURNSTILE_SITE_KEY = ""
+
+# D1-Datenbank für Rückmeldungen und Testimonials. Nach
+#   wrangler d1 create sprech-einfach-feedback
+# die ausgegebene database_id hier eintragen.
+[[d1_databases]]
+binding = "DB"
+database_name = "sprech-einfach-feedback"
+database_id = "BITTE_NACH_D1_CREATE_EINTRAGEN"
 
 # 5 Anmeldeversuche pro Minute und IP (ungefähres Limit pro Cloudflare-Standort).
 [[ratelimits]]
@@ -26,5 +38,15 @@ namespace_id = "1001"
   limit = 5
   period = 60
 
-# Secret BREVO_API_KEY wird nicht hier abgelegt:
+# 5 Rückmeldungen pro Minute und IP.
+[[ratelimits]]
+name = "FEEDBACK_RATE_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# Secrets werden nicht hier abgelegt:
 #   npx wrangler@4.177.0 secret put BREVO_API_KEY
+#   npx wrangler@4.177.0 secret put TURNSTILE_SECRET

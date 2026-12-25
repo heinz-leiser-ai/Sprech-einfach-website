@@ -48,6 +48,7 @@
           <a href="#ablauf">Ablauf</a>
           <a href="#funktionen">Funktionen</a>
           <a href="#ansichten">Ansichten</a>
+          <a href="#feedback">Feedback</a>
           <a href="#hinweise">Hinweise</a>
         </nav>
 
@@ -534,6 +535,212 @@
               </span>
               <span class="shot-cap"><span>// 07 Hotkey &amp; Modus</span><span aria-hidden="true">[ + ]</span></span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rückmeldungen & Testimonials -->
+      <section class="section feedback-section" id="feedback">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Rückmeldungen &amp; Testimonials</p>
+            <h2><span class="slashes">//</span> Deine Meinung zählt</h2>
+            <p>
+              Du nutzt Sprech-einfach? Erzähl uns, was funktioniert und was fehlt. Mit deinem Häkchen darf
+              deine Rückmeldung hier als Testimonial erscheinen – kuratiert und ohne E-Mail-Adresse.
+            </p>
+          </div>
+
+          <div class="testimonial-block" id="testimonial-block" hidden>
+            <div class="panel testimonial-summary" id="testimonial-summary" hidden>
+              <div class="testimonial-score">
+                <strong id="testimonial-average">–</strong>
+                <div class="testimonial-score-meta">
+                  <span class="rating-stars" id="testimonial-average-stars" aria-hidden="true">
+                    <span class="rating-stars-fill"></span>
+                  </span>
+                  <span class="testimonial-count" id="testimonial-count"></span>
+                </div>
+              </div>
+              <p class="testimonial-note">Durchschnitt der veröffentlichten Rückmeldungen.</p>
+            </div>
+
+            <div class="testimonial-grid" id="testimonial-grid" hidden></div>
+
+            <p class="testimonial-empty" id="testimonial-empty" hidden>
+              Noch keine veröffentlichten Stimmen. Vielleicht ist deine die erste.
+            </p>
+          </div>
+
+          <div class="feedback-layout">
+            <div class="feedback-copy">
+              <h3><span class="slashes">//</span> Rückmeldung geben</h3>
+              <p>
+                Jede Rückmeldung hilft uns, Sprech-einfach besser zu machen. Wir lesen sie persönlich und
+                melden uns, wenn wir eine Frage haben.
+              </p>
+              <ul class="check-list feedback-points">
+                <li>
+                  <strong>Kuratiert:</strong> Wir veröffentlichen nur ausgewählte Rückmeldungen mit deinem
+                  Häkchen – kein Automatismus.
+                </li>
+                <li>
+                  <strong>Nur mit Häkchen:</strong> Ohne Veröffentlichungs-Häkchen bleibt deine Rückmeldung
+                  intern.
+                </li>
+                <li>
+                  <strong>Anzeige ohne E-Mail:</strong> Veröffentlicht werden nur Anzeigename, optionale
+                  Rolle, Sterne und Text. Deine E-Mail-Adresse dient nur für Rückfragen.
+                </li>
+                <li>
+                  <strong>Unabhängig vom Newsletter:</strong> Für das Rückmeldeformular brauchst du keine
+                  Newsletter-Anmeldung.
+                </li>
+              </ul>
+            </div>
+
+            <form
+              class="panel feedback-form"
+              id="feedback-form"
+              action="https://sprech-api.leiser.ai/feedback"
+              method="post"
+              novalidate
+              aria-labelledby="feedback-form-title"
+            >
+              <p class="form-kicker" id="feedback-form-title">Deine Rückmeldung</p>
+
+              <div class="feedback-fields">
+                <fieldset class="field rating-field">
+                  <legend>Bewertung</legend>
+                  <div class="rating-options" id="feedback-rating-options">
+                    <input type="radio" id="feedback-rating-5" name="rating" value="5" />
+                    <label for="feedback-rating-5">
+                      <span aria-hidden="true">★</span><span class="sr-only">5 von 5 Sternen</span>
+                    </label>
+                    <input type="radio" id="feedback-rating-4" name="rating" value="4" />
+                    <label for="feedback-rating-4">
+                      <span aria-hidden="true">★</span><span class="sr-only">4 von 5 Sternen</span>
+                    </label>
+                    <input type="radio" id="feedback-rating-3" name="rating" value="3" />
+                    <label for="feedback-rating-3">
+                      <span aria-hidden="true">★</span><span class="sr-only">3 von 5 Sternen</span>
+                    </label>
+                    <input type="radio" id="feedback-rating-2" name="rating" value="2" />
+                    <label for="feedback-rating-2">
+                      <span aria-hidden="true">★</span><span class="sr-only">2 von 5 Sternen</span>
+                    </label>
+                    <input type="radio" id="feedback-rating-1" name="rating" value="1" />
+                    <label for="feedback-rating-1">
+                      <span aria-hidden="true">★</span><span class="sr-only">1 von 5 Sternen</span>
+                    </label>
+                  </div>
+                  <p class="rating-hint" id="feedback-rating-hint" aria-live="polite">
+                    Bitte Sterne wählen.
+                  </p>
+                </fieldset>
+
+                <div class="field">
+                  <label for="feedback-text">Rückmeldung</label>
+                  <textarea
+                    id="feedback-text"
+                    name="text"
+                    rows="5"
+                    minlength="3"
+                    maxlength="2000"
+                    placeholder="Was gefällt dir an Sprech-einfach? Was fehlt dir?"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="feedback-name">Anzeigename</label>
+                    <input
+                      id="feedback-name"
+                      name="displayName"
+                      type="text"
+                      autocomplete="nickname"
+                      placeholder="z. B. Maria K."
+                      maxlength="60"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="feedback-role">Rolle <span class="optional">(optional)</span></label>
+                    <input
+                      id="feedback-role"
+                      name="role"
+                      type="text"
+                      autocomplete="organization-title"
+                      placeholder="z. B. Ärztin"
+                      maxlength="80"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="feedback-email">
+                    E-Mail <span class="optional">(für Rückfragen, wird nicht veröffentlicht)</span>
+                  </label>
+                  <input
+                    id="feedback-email"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    placeholder="du@beispiel.ch"
+                    maxlength="254"
+                    required
+                  />
+                </div>
+
+                <div class="consent">
+                  <input id="feedback-publish" name="publishConsent" type="checkbox" value="yes" />
+                  <label for="feedback-publish">
+                    Meine Rückmeldung darf mit Anzeigename, Rolle, Sternen und Text auf dieser Website
+                    veröffentlicht werden. Ohne Häkchen bleibt sie intern. Mehr in der
+                    <a href="datenschutz.html#rueckmeldungen">Datenschutzerklärung</a>.
+                  </label>
+                </div>
+
+                <div class="hp-field" aria-hidden="true">
+                  <label for="feedback-website">Website</label>
+                  <input
+                    id="feedback-website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="turnstile-slot" id="feedback-turnstile" data-turnstile></div>
+
+                <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
+
+                <button class="btn primary block" type="submit" disabled>
+                  Rückmeldung senden <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="newsletter-note">
+                  Deine Angaben werden in einer Cloudflare-D1-Datenbank gespeichert und per Brevo an uns
+                  gemeldet. Für den Spamschutz nutzt das Formular Cloudflare Turnstile. Details in der
+                  <a href="datenschutz.html#rueckmeldungen">Datenschutzerklärung</a>.
+                </p>
+              </div>
+
+              <div class="newsletter-done feedback-done" hidden tabindex="-1">
+                <span class="done-mark" aria-hidden="true">✓</span>
+                <h3>Danke für deine Rückmeldung!</h3>
+                <p class="newsletter-done-text" data-feedback-done-text>
+                  Danke für deine Rückmeldung! Wir lesen sie persönlich. Wenn du der Veröffentlichung
+                  zugestimmt hast, erscheint sie nach unserer Prüfung auf dieser Seite.
+                </p>
+                <button class="btn ghost small" type="button" data-feedback-reset>
+                  Weitere Rückmeldung senden
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
@@ -1219,6 +1426,7 @@
         </div>
         <div class="footer-links">
           <a href="#download">Downloads</a>
+          <a href="#feedback">Feedback</a>
           <a href="#hinweise">Hinweise</a>
           <a href="#newsletter">Newsletter</a>
           <a href="datenschutz.html">Datenschutz</a>

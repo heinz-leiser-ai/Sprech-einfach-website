@@ -389,4 +389,526 @@
         });
       });
   }
+
+  /* ---------- Testimonials ---------- */
+
+  const TESTIMONIALS_ENDPOINT = "https://sprech-api.leiser.ai/testimonials";
+
+  function formatAverage(value) {
+    return Number(value).toFixed(1).replace(".", ",");
+  }
+
+  function renderTestimonialCard(item) {
+    const card = document.createElement("article");
+    card.className = "panel testimonial-card";
+
+    const stars = document.createElement("p");
+    stars.className = "testimonial-stars";
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", item.rating + " von 5 Sternen");
+    stars.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+
+    const text = document.createElement("p");
+    text.className = "testimonial-text";
+    text.textContent = item.text;
+
+    const meta = document.createElement("footer");
+    meta.className = "testimonial-meta";
+    const name = document.createElement("strong");
+    name.textContent = item.displayName;
+    meta.appendChild(name);
+    if (item.role) {
+      const role = document.createElement("span");
+      role.textContent = item.role;
+      meta.appendChild(role);
+    }
+
+    card.appendChild(stars);
+    card.appendChild(text);
+    card.appendChild(meta);
+    return card;
+  }
+
+  const testimonialBlock = document.getElementById("testimonial-block");
+
+  if (testimonialBlock) {
+    const summary = document.getElementById("testimonial-summary");
+    const grid = document.getElementById("testimonial-grid");
+    const empty = document.getElementById("testimonial-empty");
+    const averageEl = document.getElementById("testimonial-average");
+    const averageStars = document.getElementById("testimonial-average-stars");
+    const countEl = document.getElementById("testimonial-count");
+
+    fetch(TESTIMONIALS_ENDPOINT, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error("Testimonials konnten nicht geladen werden.");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (!data || data.ok !== true || !Array.isArray(data.testimonials)) {
+          throw new Error("Ungültige Testimonials-Antwort.");
+        }
+        const items = data.testimonials
+          .filter(
+            (item) =>
+              item &&
+              typeof item.displayName === "string" &&
+              item.displayName.trim() !== "" &&
+              typeof item.text === "string" &&
+              item.text.trim() !== "" &&
+              Number.isInteger(item.rating) &&
+              item.rating >= 1 &&
+              item.rating <= 5
+          )
+          .map((item) => ({
+            displayName: item.displayName.trim(),
+            role: typeof item.role === "string" ? item.role.trim() : "",
+            rating: item.rating,
+            text: item.text.trim(),
+          }));
+
+        if (items.length === 0) {
+          if (empty) {
+            empty.hidden = false;
+          }
+          testimonialBlock.hidden = false;
+          return;
+        }
+
+        const average = items.reduce((sum, item) => sum + item.rating, 0) / items.length;
+        if (averageEl) {
+          averageEl.textContent = formatAverage(average);
+        }
+        if (averageStars) {
+          const fill = averageStars.querySelector(".rating-stars-fill");
+          if (fill) {
+            fill.style.width = Math.round((average / 5) * 100) + "%";
+          }
+        }
+        if (countEl) {
+          countEl.textContent =
+            items.length === 1
+              ? "1 veröffentlichte Rückmeldung"
+              : items.length + " veröffentlichte Rückmeldungen";
+        }
+        if (summary) {
+          summary.hidden = false;
+        }
+        if (grid) {
+          grid.textContent = "";
+          items.forEach((item) => grid.appendChild(renderTestimonialCard(item)));
+          grid.hidden = false;
+        }
+        if (empty) {
+          empty.hidden = true;
+        }
+        testimonialBlock.hidden = false;
+      })
+      .catch(() => {
+        // Ohne Worker (z. B. vor dem Deploy) bleibt die Testimonial-Fläche ruhig verborgen.
+      });
+  }
+
+  /* ---------- Rückmeldeformular ---------- */
+
+  const FEEDBACK_CONFIG_ENDPOINT = "https://sprech-api.leiser.ai/config";
+  const TURNSTILE_SCRIPT_URL =
+    "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  const FEEDBACK_RATING_LABELS = {
+    1: "Gar nicht zufrieden",
+    2: "Eher nicht zufrieden",
+    3: "Geht so",
+    4: "Gut",
+    5: "Begeistert",
+  };
+
+  const feedbackForm = document.getElementById("feedback-form");
+
+  if (feedbackForm) {
+    const endpoint = feedbackForm.getAttribute("action") || "https://sprech-api.leiser.ai/feedback";
+    const fields = feedbackForm.querySelector(".feedback-fields");
+    const done = feedbackForm.querySelector(".feedback-done");
+    const doneText = feedbackForm.querySelector("[data-feedback-done-text]");
+    const status = feedbackForm.querySelector(".form-status");
+    const submitButton = feedbackForm.querySelector('button[type="submit"]');
+    const resetButton = feedbackForm.querySelector("[data-feedback-reset]");
+    const ratingInputs = Array.from(feedbackForm.querySelectorAll('input[name="rating"]'));
+    const ratingHint = document.getElementById("feedback-rating-hint");
+    const textInput = feedbackForm.querySelector('textarea[name="text"]');
+    const displayNameInput = feedbackForm.querySelector('input[name="displayName"]');
+    const roleInput = feedbackForm.querySelector('input[name="role"]');
+    const emailInput = feedbackForm.querySelector('input[name="email"]');
+    const publishInput = feedbackForm.querySelector('input[name="publishConsent"]');
+    const honeypotInput = feedbackForm.querySelector('input[name="website"]');
+    const turnstileContainer = feedbackForm.querySelector("[data-turnstile]");
+    const submitMarkup = submitButton ? submitButton.innerHTML : "";
+
+    let turnstileWidgetId = null;
+    let turnstileToken = "";
+    let turnstileReady = false;
+    let turnstileFailed = false;
+    let turnstileInitStarted = false;
+    let submitting = false;
+    let submitted = false;
+
+    function setStatus(message, state) {
+      if (!status) {
+        return;
+      }
+      status.textContent = message;
+      if (state) {
+        status.dataset.state = state;
+      } else {
+        delete status.dataset.state;
+      }
+    }
+
+    function markInvalid(input) {
+      if (input) {
+        input.setAttribute("aria-invalid", "true");
+      }
+    }
+
+    function clearErrorOnInput() {
+      if (status && status.dataset.state === "error") {
+        setStatus("", "");
+      }
+      [textInput, displayNameInput, roleInput, emailInput].forEach((input) => {
+        if (input) {
+          input.removeAttribute("aria-invalid");
+        }
+      });
+    }
+
+    function showUnavailable() {
+      turnstileFailed = true;
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+      setStatus(
+        "Das Rückmeldeformular ist gerade nicht verfügbar. Bitte versuche es in ein paar Minuten noch einmal.",
+        "error"
+      );
+    }
+
+    function loadTurnstileScript() {
+      if (window.turnstile && typeof window.turnstile.render === "function") {
+        return Promise.resolve();
+      }
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = TURNSTILE_SCRIPT_URL;
+        script.async = true;
+        script.defer = true;
+        script.dataset.turnstileScript = "1";
+        script.addEventListener("load", () => resolve());
+        script.addEventListener("error", () =>
+          reject(new Error("Turnstile-Skript konnte nicht geladen werden."))
+        );
+        document.head.appendChild(script);
+      });
+    }
+
+    function resetTurnstile() {
+      turnstileToken = "";
+      if (
+        turnstileWidgetId !== null &&
+        window.turnstile &&
+        typeof window.turnstile.reset === "function"
+      ) {
+        try {
+          window.turnstile.reset(turnstileWidgetId);
+        } catch {
+          // Beim nächsten Absenden wird ein neues Token angefordert.
+        }
+      }
+    }
+
+    function initFeedback() {
+      if (turnstileInitStarted) {
+        return;
+      }
+      turnstileInitStarted = true;
+
+      fetch(FEEDBACK_CONFIG_ENDPOINT, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      })
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error("Konfiguration nicht erreichbar.");
+          }
+          return response.json();
+        })
+        .then((config) => {
+          const siteKey =
+            config && typeof config.turnstileSiteKey === "string"
+              ? config.turnstileSiteKey.trim()
+              : "";
+          if (!siteKey) {
+            throw new Error("Kein Turnstile-Sitekey konfiguriert.");
+          }
+          return loadTurnstileScript().then(() => siteKey);
+        })
+        .then((siteKey) => {
+          if (!window.turnstile || typeof window.turnstile.render !== "function") {
+            throw new Error("Turnstile nicht verfügbar.");
+          }
+          if (!turnstileContainer) {
+            throw new Error("Turnstile-Container fehlt.");
+          }
+          turnstileWidgetId = window.turnstile.render(turnstileContainer, {
+            sitekey: siteKey,
+            theme: "dark",
+            language: "de",
+            size: window.matchMedia("(max-width: 480px)").matches ? "compact" : "flexible",
+            callback(token) {
+              turnstileToken = typeof token === "string" ? token : "";
+            },
+            "expired-callback"() {
+              turnstileToken = "";
+            },
+            "timeout-callback"() {
+              turnstileToken = "";
+            },
+            "error-callback"() {
+              turnstileToken = "";
+              setStatus(
+                "Die Spam-Prüfung hat nicht geklappt. Bitte lade die Seite neu und versuche es noch einmal.",
+                "error"
+              );
+              return true;
+            },
+          });
+          turnstileReady = true;
+          if (submitButton) {
+            submitButton.disabled = false;
+          }
+        })
+        .catch(() => {
+          showUnavailable();
+        });
+    }
+
+    const feedbackSection = document.getElementById("feedback");
+
+    if (feedbackSection && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            initFeedback();
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      observer.observe(feedbackSection);
+    } else {
+      initFeedback();
+    }
+    feedbackForm.addEventListener("focusin", initFeedback, { once: true });
+
+    ratingInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        const label = FEEDBACK_RATING_LABELS[input.value];
+        if (ratingHint) {
+          ratingHint.textContent =
+            input.value + " von 5 Sternen" + (label ? " – " + label : "");
+        }
+        clearErrorOnInput();
+      });
+    });
+
+    if (resetButton) {
+      resetButton.addEventListener("click", () => {
+        submitted = false;
+        if (done) {
+          done.hidden = true;
+        }
+        if (fields) {
+          fields.hidden = false;
+        }
+        feedbackForm.reset();
+        if (ratingHint) {
+          ratingHint.textContent = "Bitte Sterne wählen.";
+        }
+        clearErrorOnInput();
+        if (submitButton) {
+          submitButton.disabled = turnstileFailed;
+          submitButton.innerHTML = submitMarkup;
+        }
+        resetTurnstile();
+        if (ratingInputs.length > 0) {
+          ratingInputs[ratingInputs.length - 1].focus();
+        }
+      });
+    }
+
+    if (submitButton && textInput && displayNameInput && emailInput) {
+      [textInput, displayNameInput, roleInput, emailInput].forEach((input) => {
+        if (input) {
+          input.addEventListener("input", clearErrorOnInput);
+        }
+      });
+      if (publishInput) {
+        publishInput.addEventListener("change", clearErrorOnInput);
+      }
+
+      feedbackForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (submitting) {
+          return;
+        }
+
+        const ratingInput = ratingInputs.find((input) => input.checked);
+        const rating = ratingInput ? Number(ratingInput.value) : 0;
+        const text = textInput.value.trim();
+        const displayName = displayNameInput.value.trim();
+        const role = roleInput ? roleInput.value.trim() : "";
+        const email = emailInput.value.trim();
+        const publishConsent = publishInput ? publishInput.checked : false;
+        const website = honeypotInput ? honeypotInput.value : "";
+
+        clearErrorOnInput();
+
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+          setStatus("Bitte wähle eine Bewertung zwischen 1 und 5 Sternen.", "error");
+          if (ratingInputs.length > 0) {
+            ratingInputs[ratingInputs.length - 1].focus();
+          }
+          return;
+        }
+        if (text.length < 3) {
+          setStatus("Bitte schreibe eine Rückmeldung mit mindestens 3 Zeichen.", "error");
+          markInvalid(textInput);
+          textInput.focus();
+          return;
+        }
+        if (displayName === "") {
+          setStatus("Bitte gib einen Anzeigenamen an.", "error");
+          markInvalid(displayNameInput);
+          displayNameInput.focus();
+          return;
+        }
+        if (displayName.length > 60) {
+          setStatus("Der Anzeigename darf höchstens 60 Zeichen lang sein.", "error");
+          markInvalid(displayNameInput);
+          displayNameInput.focus();
+          return;
+        }
+        if (role.length > 80) {
+          setStatus("Die Rolle darf höchstens 80 Zeichen lang sein.", "error");
+          markInvalid(roleInput);
+          if (roleInput) {
+            roleInput.focus();
+          }
+          return;
+        }
+        if (email === "" || !looksLikeEmail(email) || !emailInput.checkValidity()) {
+          setStatus("Bitte gib eine gültige E-Mail-Adresse für Rückfragen ein.", "error");
+          markInvalid(emailInput);
+          emailInput.focus();
+          return;
+        }
+        if (turnstileFailed) {
+          setStatus(
+            "Das Rückmeldeformular ist gerade nicht verfügbar. Bitte versuche es in ein paar Minuten noch einmal.",
+            "error"
+          );
+          return;
+        }
+        if (!turnstileReady || !turnstileToken) {
+          setStatus(
+            "Die Spam-Prüfung ist noch nicht abgeschlossen. Bitte warte einen Moment und versuche es erneut.",
+            "error"
+          );
+          initFeedback();
+          return;
+        }
+
+        submitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Wird gesendet …";
+        setStatus("", "");
+
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            rating,
+            text,
+            displayName,
+            role,
+            email,
+            publishConsent,
+            website,
+            turnstileToken,
+          }),
+        })
+          .then(async (response) => {
+            let data = null;
+            try {
+              data = await response.json();
+            } catch {
+              data = null;
+            }
+            return { response, data };
+          })
+          .then(({ response, data }) => {
+            if (response.ok && data && data.ok) {
+              submitted = true;
+              if (fields) {
+                fields.hidden = true;
+              }
+              if (done) {
+                done.hidden = false;
+                if (doneText && typeof data.message === "string" && data.message.trim() !== "") {
+                  doneText.textContent = data.message;
+                }
+                done.focus({ preventScroll: true });
+              }
+              setStatus("", "");
+              trackUmami("feedback-submit", { rating });
+              return;
+            }
+            if (response.status === 429) {
+              setStatus(
+                (data && data.message) ||
+                  "Zu viele Rückmeldungen in kurzer Zeit. Bitte warte einen Moment und versuche es erneut.",
+                "error"
+              );
+              return;
+            }
+            setStatus(
+              (data && data.message) ||
+                "Die Rückmeldung konnte gerade nicht gesendet werden. Bitte versuche es in ein paar Minuten noch einmal.",
+              "error"
+            );
+          })
+          .catch(() => {
+            setStatus(
+              "Keine Verbindung zum Rückmeldedienst. Bitte prüfe deine Internetverbindung und versuche es erneut.",
+              "error"
+            );
+          })
+          .finally(() => {
+            submitting = false;
+            if (!submitted) {
+              if (submitButton) {
+                submitButton.disabled = turnstileFailed;
+                submitButton.innerHTML = submitMarkup;
+              }
+              resetTurnstile();
+            }
+          });
+      });
+    }
+  }
 })();
