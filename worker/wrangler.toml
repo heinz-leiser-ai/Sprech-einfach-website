@@ -19,7 +19,7 @@ BREVO_FIRSTNAME_ATTRIBUTE = "VORNAME"
 FEEDBACK_NOTIFY_TO = "info@leiser.ai"
 # Öffentlicher Turnstile-Sitekey (Sitekey ist kein Secret). Nach dem Anlegen
 # des Widgets für heinz-leiser-ai.github.io hier eintragen und neu deployen.
-TURNSTILE_SITE_KEY = ""
+TURNSTILE_SITE_KEY = "0x4AAAAAAHA9lfurJ1e80-ay"
 
 # D1-Datenbank für Rückmeldungen und Testimonials. Nach
 #   wrangler d1 create sprech-einfach-feedback
