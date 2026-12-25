@@ -27,7 +27,7 @@ TURNSTILE_SITE_KEY = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "sprech-einfach-feedback"
-database_id = "BITTE_NACH_D1_CREATE_EINTRAGEN"
+database_id = "317f1523-d992-4fd7-b95c-7ee4be71a04c"
 
 # 5 Anmeldeversuche pro Minute und IP (ungefähres Limit pro Cloudflare-Standort).
 [[ratelimits]]
