@@ -469,12 +469,14 @@ pre code {
   text-shadow: 0 0 10px rgba(61, 255, 138, 0.55);
 }
 
-.header-cta {
-  margin-left: auto;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.site-nav + .header-cta {
-  margin-left: 0;
+.header-actions .btn {
+  white-space: nowrap;
 }
 
 /* ---------- Hero ---------- */
@@ -2522,8 +2524,7 @@ h1 em {
     display: none;
   }
 
-  .site-nav + .header-cta,
-  .header-cta {
+  .header-actions {
     margin-left: auto;
   }
 }
@@ -2626,6 +2627,12 @@ h1 em {
   .form-row,
   .promo-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .header-quickstart {
+    display: none;
   }
 }
 
