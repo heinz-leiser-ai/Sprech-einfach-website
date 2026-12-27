@@ -752,41 +752,10 @@
             <p class="kicker">Direkt herunterladen</p>
             <h2><span class="slashes">//</span> Download für Version 0.2.0</h2>
             <p>
-              Wähle dein Betriebssystem. Die Pakete werden direkt aus den Releases dieses Repositorys
-              geladen – ohne Anmeldung, ohne Umweg.
+              Wähle dein Betriebssystem und lade das Paket direkt – ohne Anmeldung. Die Modelle lädst du nach
+              dem ersten Start in der App; die wichtigsten Schritte stehen im
+              <a href="#quickstart">Quick Start</a>.
             </p>
-          </div>
-
-          <div class="callout info">
-            <strong>Signatur:</strong> Das macOS-Paket ist mit einem Developer-ID-Zertifikat von Leiser AI
-            GmbH signiert und von Apple notarisiert – bei der Installation und beim ersten Start erscheint
-            keine Sicherheitswarnung. Die Windows-Pakete sind noch nicht code-signiert; dort kann
-            SmartScreen beim ersten Start eine Warnung anzeigen (<em>Weitere Informationen → Trotzdem
-            ausführen</em>). Prüfe nach dem Download die SHA-256-Summe.
-          </div>
-
-          <div class="panel install-panel" id="macos-install">
-            <h3><span class="slashes">//</span> Installation auf dem Mac</h3>
-            <ol class="install-steps">
-              <li>DMG öffnen und <em>Sprech-einfach</em> in den Ordner <em>Programme</em> ziehen.</li>
-              <li>
-                Die App aus <em>Programme</em> starten – das Paket ist signiert und von Apple notarisiert,
-                eine Sicherheitswarnung erscheint nicht.
-              </li>
-              <li>
-                Mikrofonzugriff erlauben; für das automatische Einfügen unter <em>Datenschutz &amp;
-                Sicherheit → Bedienungshilfen</em> die Freigabe für Sprech-einfach einschalten. Ohne
-                Freigabe bleibt der Text in der Zwischenablage.
-              </li>
-            </ol>
-          </div>
-
-          <div class="callout info">
-            <strong>Die Modelle sind nicht im Paket enthalten.</strong> Lade sie nach dem ersten Start in der
-            App unter <em>Einstellungen → Modelle</em>: <code>small</code> (ca. 181 MB) für die Vorschau,
-            <code>medium</code> (ca. 514 MB) oder <code>turbo</code> (ca. 547 MB) als Final-Modell und
-            <code>cohere-nano</code> (ca. 368 MB) für Vorschau oder Final. Die Modelle werden per SHA-256
-            geprüft.
           </div>
 
           <div class="dl-grid">
@@ -797,8 +766,7 @@
                 <span class="chip">Intel x64</span>
               </div>
               <p class="dl-note">
-                DMG öffnen und <em>Sprech-einfach</em> in den Programme-Ordner ziehen. Das Paket ist
-                signiert und von Apple notarisiert. Auf Apple Silicon läuft der Intel-Build über Rosetta 2.
+                Signiert und von Apple notarisiert. Auf Apple Silicon läuft der Intel-Build über Rosetta 2.
               </p>
               <a
                 class="btn primary block dl-main"
@@ -816,31 +784,32 @@
               </a>
               <p class="dl-file">Sprech-einfach_0.2.0_x64.dmg</p>
 
-              <div class="hash-block">
-                <span class="hash-label">SHA-256</span>
-                <div class="hash-row">
-                  <code class="hash" id="hash-macos">84275ab652a6bbfe79f064ac54c2e3e3271daef50e139cc6725b96671dd84297</code>
-                  <button
-                    class="copy-btn"
-                    type="button"
-                    aria-live="polite"
-                    data-hash="84275ab652a6bbfe79f064ac54c2e3e3271daef50e139cc6725b96671dd84297"
-                    aria-label="SHA-256 für macOS kopieren"
-                  >
-                    Kopieren
-                  </button>
-                </div>
-              </div>
-
               <details class="dl-details">
-                <summary>Installationshinweis</summary>
-                <p>
-                  Die Schritte für macOS stehen unter <a href="#macos-install">Installation auf dem
-                  Mac</a>. Für das automatische Einfügen brauchst du die Freigabe unter
-                  <em>Systemeinstellungen → Datenschutz &amp; Sicherheit → Bedienungshilfen</em>; ohne
-                  Freigabe bleibt der Text in der Zwischenablage. Der Mikrofonzugriff wird beim ersten
-                  Diktat abgefragt.
-                </p>
+                <summary>Installation &amp; Prüfsumme</summary>
+                <ol class="install-steps">
+                  <li>DMG öffnen und <em>Sprech-einfach</em> in den Ordner <em>Programme</em> ziehen.</li>
+                  <li>Die App aus <em>Programme</em> starten – ohne Sicherheitswarnung.</li>
+                  <li>
+                    Mikrofonzugriff erlauben; für das automatische Einfügen unter <em>Datenschutz &amp;
+                    Sicherheit → Bedienungshilfen</em> die Freigabe einschalten. Ohne Freigabe bleibt der
+                    Text in der Zwischenablage.
+                  </li>
+                </ol>
+                <div class="hash-block">
+                  <span class="hash-label">SHA-256</span>
+                  <div class="hash-row">
+                    <code class="hash" id="hash-macos">84275ab652a6bbfe79f064ac54c2e3e3271daef50e139cc6725b96671dd84297</code>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      aria-live="polite"
+                      data-hash="84275ab652a6bbfe79f064ac54c2e3e3271daef50e139cc6725b96671dd84297"
+                      aria-label="SHA-256 für macOS kopieren"
+                    >
+                      Kopieren
+                    </button>
+                  </div>
+                </div>
               </details>
             </article>
 
@@ -851,8 +820,8 @@
                 <span class="chip">10 / 11 · x64</span>
               </div>
               <p class="dl-note">
-                Installer ausführen und fertig. Die MSI eignet sich für die Verteilung in Firmen oder per
-                Gruppenrichtlinie.
+                Installer ausführen. Noch nicht code-signiert – beim ersten Start ggf. SmartScreen:
+                <em>Weitere Informationen → Trotzdem ausführen</em>.
               </p>
               <a
                 class="btn primary block dl-main"
@@ -870,29 +839,26 @@
               </a>
               <p class="dl-file">Sprech-einfach_0.2.0_x64-setup.exe</p>
 
-              <div class="hash-block">
-                <span class="hash-label">SHA-256</span>
-                <div class="hash-row">
-                  <code class="hash" id="hash-windows">1b642d20eedbb9d3f779fad566aa1d438e180840856a1b545599a07aefc8e6db</code>
-                  <button
-                    class="copy-btn"
-                    type="button"
-                    aria-live="polite"
-                    data-hash="1b642d20eedbb9d3f779fad566aa1d438e180840856a1b545599a07aefc8e6db"
-                    aria-label="SHA-256 für Windows kopieren"
-                  >
-                    Kopieren
-                  </button>
-                </div>
-              </div>
-
               <details class="dl-details">
-                <summary>Weitere Pakete &amp; Installationshinweis</summary>
+                <summary>Weitere Pakete &amp; Prüfsumme</summary>
+                <div class="hash-block">
+                  <span class="hash-label">SHA-256</span>
+                  <div class="hash-row">
+                    <code class="hash" id="hash-windows">1b642d20eedbb9d3f779fad566aa1d438e180840856a1b545599a07aefc8e6db</code>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      aria-live="polite"
+                      data-hash="1b642d20eedbb9d3f779fad566aa1d438e180840856a1b545599a07aefc8e6db"
+                      aria-label="SHA-256 für Windows kopieren"
+                    >
+                      Kopieren
+                    </button>
+                  </div>
+                </div>
                 <p>
-                  Beim ersten Start meldet sich eventuell SmartScreen: <em>Weitere Informationen → Trotzdem
-                  ausführen</em>. Für das automatische Einfügen sind keine besonderen Rechte nötig; in
-                  Administrator-Fenstern greift der Zwischenablage-Fallback. WebView2 ist auf Windows 10/11
-                  vorinstalliert.
+                  Die MSI eignet sich für die Verteilung in Firmen oder per Gruppenrichtlinie. In
+                  Administrator-Fenstern greift der Zwischenablage-Fallback.
                 </p>
                 <div class="alt-item">
                   <a
@@ -930,8 +896,8 @@
                 <span class="chip">x86_64</span>
               </div>
               <p class="dl-note">
-                AppImage herunterladen, ausführbar machen und starten. Alternativ gibt es Pakete für
-                Debian/Ubuntu und Fedora/openSUSE.
+                AppImage laden, ausführbar machen und starten. Alternativ .deb für Debian/Ubuntu oder .rpm
+                für Fedora/openSUSE.
               </p>
               <a
                 class="btn primary block dl-main"
@@ -949,32 +915,29 @@
               </a>
               <p class="dl-file">Sprech-einfach_0.2.0_amd64.AppImage</p>
 
-              <div class="hash-block">
-                <span class="hash-label">SHA-256</span>
-                <div class="hash-row">
-                  <code class="hash" id="hash-linux">1ebd765028781edc07eba9d613bf536b35153e22f8caa6b1724fd96856585c4e</code>
-                  <button
-                    class="copy-btn"
-                    type="button"
-                    aria-live="polite"
-                    data-hash="1ebd765028781edc07eba9d613bf536b35153e22f8caa6b1724fd96856585c4e"
-                    aria-label="SHA-256 für Linux kopieren"
-                  >
-                    Kopieren
-                  </button>
-                </div>
-              </div>
-
               <details class="dl-details">
-                <summary>Weitere Pakete &amp; Installationshinweis</summary>
+                <summary>Weitere Pakete &amp; Prüfsumme</summary>
                 <p>
-                  AppImage: <code>chmod +x Sprech-einfach_0.2.0_amd64.AppImage</code> und starten; falls
-                  nötig, vorher <code>libfuse2</code> installieren. Für automatisches Einfügen brauchst du
-                  unter X11 <code>xdotool</code>, unter Wayland <code>wtype</code> oder <code>ydotool</code> –
-                  sonst bleibt der Text in der Zwischenablage. Der Tray braucht eine Desktop-Umgebung mit
-                  Status-Notifier und <code>libayatana-appindicator3</code>; globale Hotkeys sind unter X11
-                  zuverlässiger als unter Wayland.
+                  <code>chmod +x Sprech-einfach_0.2.0_amd64.AppImage</code> und starten; falls nötig
+                  <code>libfuse2</code> installieren. Für automatisches Einfügen brauchst du unter X11
+                  <code>xdotool</code>, unter Wayland <code>wtype</code> oder <code>ydotool</code> – sonst
+                  bleibt der Text in der Zwischenablage.
                 </p>
+                <div class="hash-block">
+                  <span class="hash-label">SHA-256</span>
+                  <div class="hash-row">
+                    <code class="hash" id="hash-linux">1ebd765028781edc07eba9d613bf536b35153e22f8caa6b1724fd96856585c4e</code>
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      aria-live="polite"
+                      data-hash="1ebd765028781edc07eba9d613bf536b35153e22f8caa6b1724fd96856585c4e"
+                      aria-label="SHA-256 für Linux kopieren"
+                    >
+                      Kopieren
+                    </button>
+                  </div>
+                </div>
                 <div class="alt-item">
                   <a
                     class="btn ghost small"
@@ -1031,18 +994,62 @@
             </article>
           </div>
 
-          <div class="panel verify">
-            <h3><span class="slashes">//</span> Prüfsumme kontrollieren</h3>
-            <p>
-              Vergleiche die SHA-256-Summe nach dem Download mit der Angabe oben. macOS und Linux:
-            </p>
-            <pre><code>shasum -a 256 Sprech-einfach_0.2.0_x64.dmg</code></pre>
-            <p>Windows (PowerShell):</p>
-            <pre><code>Get-FileHash .\Sprech-einfach_0.2.0_x64-setup.exe -Algorithm SHA256</code></pre>
-            <p class="verify-note">
-              Alle Pakete stammen aus dem Release <code>v0.2.0</code> dieses Repositorys. Die Releases
-              liegen öffentlich auf GitHub, der Quellcode der App bleibt im privaten Repository.
-            </p>
+          <details class="panel verify">
+            <summary><span class="slashes">//</span> Prüfsumme kontrollieren</summary>
+            <div class="verify-body">
+              <p>
+                Vergleiche die SHA-256-Summe nach dem Download mit der Angabe in der jeweiligen Karte.
+                macOS und Linux:
+              </p>
+              <pre><code>shasum -a 256 Sprech-einfach_0.2.0_x64.dmg</code></pre>
+              <p>Windows (PowerShell):</p>
+              <pre><code>Get-FileHash .\Sprech-einfach_0.2.0_x64-setup.exe -Algorithm SHA256</code></pre>
+              <p class="verify-note">
+                Alle Pakete stammen aus dem Release <code>v0.2.0</code> dieses Repositorys. Die Releases
+                liegen öffentlich auf GitHub, der Quellcode der App bleibt im privaten Repository.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Quick Start -->
+      <section class="section quickstart-section" id="quickstart">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Nach dem Download</p>
+            <h2><span class="slashes">//</span> Quick Start: in 3 Schritten startklar</h2>
+            <p>App installieren und öffnen – dann fehlen nur noch diese drei Einstellungen.</p>
+          </div>
+
+          <div class="steps quickstart-steps">
+            <article class="panel step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Modelle herunterladen</h3>
+              <p>
+                In der App unter <em>Einstellungen → Modelle</em>
+                <strong>Cohere Transcribe 2 Nano (Q5_K_M)</strong> und
+                <strong>Whisper Small (q5_1)</strong> laden. Cohere liefert den finalen Text, Small die
+                Live-Vorschau.
+              </p>
+            </article>
+            <article class="panel step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Transkription einstellen</h3>
+              <p>
+                Unter <em>Einstellungen → Transkription</em> als <strong>Vorschau-Modell</strong> Whisper
+                Small und als <strong>Final-Modell</strong> Cohere Transcribe 2 Nano wählen.
+              </p>
+            </article>
+            <article class="panel step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Hotkey festlegen</h3>
+              <p>
+                Unter <em>Einstellungen → Hotkey &amp; Modus</em> ins Hotkey-Feld klicken, eine Kombination
+                drücken und mit <strong>Speichern</strong> übernehmen. Danach in ein Eingabefeld klicken,
+                Hotkey drücken, sprechen – der Text wird eingefügt.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -1426,6 +1433,7 @@
         </div>
         <div class="footer-links">
           <a href="#download">Downloads</a>
+          <a href="#quickstart">Quick Start</a>
           <a href="#feedback">Feedback</a>
           <a href="#hinweise">Hinweise</a>
           <a href="#newsletter">Newsletter</a>

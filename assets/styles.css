@@ -753,9 +753,7 @@ h1 em {
 .step h3,
 .feature h3,
 .dl-card h3,
-.info-card h3,
-.install-panel h3,
-.verify h3 {
+.info-card h3 {
   margin: 0 0 8px;
   font-family: var(--mono);
   font-size: 12.5px;
@@ -772,6 +770,16 @@ h1 em {
   color: var(--ink-2);
   font-size: 0.92rem;
   line-height: 1.65;
+}
+
+.step em {
+  font-style: normal;
+  color: #d8ffe4;
+}
+
+.step strong {
+  color: #dcffee;
+  font-weight: 700;
 }
 
 /* ---------- Funktionen ---------- */
@@ -1107,14 +1115,22 @@ h1 em {
   line-height: 1.6;
 }
 
-.install-panel {
-  --cut: 12px;
-  margin-bottom: 14px;
-  padding: 18px 22px;
+.dl-details .install-steps {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.55;
 }
 
-.install-panel h3 {
-  margin-bottom: 10px;
+.dl-details .hash-block {
+  margin-top: 12px;
+}
+
+.dl-details .dl-file {
+  margin: -4px 0 0;
+}
+
+.dl-details code {
+  overflow-wrap: anywhere;
 }
 
 .install-steps {
@@ -1132,26 +1148,6 @@ h1 em {
   color: #6bff9e;
   font-family: var(--mono);
   font-size: 0.85em;
-}
-
-.install-panel em {
-  font-style: normal;
-  color: #d8ffe4;
-}
-
-.install-alt {
-  max-width: 900px;
-  margin: 12px 0 0;
-  color: var(--dim);
-  font-size: 0.82rem;
-  line-height: 1.55;
-}
-
-.install-panel code {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: #b9ffd4;
-  overflow-wrap: anywhere;
 }
 
 .dl-details a {
@@ -1173,7 +1169,48 @@ h1 em {
 .verify {
   --cut: 14px;
   margin-top: 18px;
-  padding: 22px 24px;
+  padding: 18px 24px;
+}
+
+.verify summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #d8ffe4;
+  text-shadow: 0 0 10px rgba(61, 255, 138, 0.4);
+}
+
+.verify summary::-webkit-details-marker {
+  display: none;
+}
+
+.verify summary::before {
+  content: "▸";
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1;
+  color: #6bff9e;
+  text-shadow: none;
+  transition: transform 0.15s ease;
+}
+
+.verify[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.verify summary:hover {
+  color: #f2fff6;
+}
+
+.verify-body {
+  margin-top: 14px;
 }
 
 .verify p {
